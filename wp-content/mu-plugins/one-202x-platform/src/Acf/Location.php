@@ -16,6 +16,11 @@ final class Location
         return self::any('options_page', [$slug]);
     }
 
+    public static function taxonomies(string ...$taxonomies): array
+    {
+        return self::any('taxonomy', $taxonomies);
+    }
+
     private static function any(string $parameter, array $values): array
     {
         return array_map(

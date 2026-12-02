@@ -1,5 +1,6 @@
 <?php
 
+use One202x\Theme\CategoryColours;
 use One202x\Theme\QueryFilters;
 
 defined('ABSPATH') || exit;
@@ -52,7 +53,7 @@ if ($is_tabs || $is_buttons) : ?>
                 $next = $is_tabs ? [(string) $slug] : ($active ? array_diff($selected, [(string) $slug]) : [...$selected, (string) $slug]);
                 $url = $next === [] ? $clear_url : add_query_arg($parameter, implode(',', $next), $clear_url);
                 ?>
-                <li><a data-filter-value="<?php echo esc_attr($slug); ?>" href="<?php echo esc_url($url); ?>" <?php if ($active) : ?>aria-current="true"<?php endif; ?>><?php echo esc_html($option['label']); ?></a></li>
+                <li><a<?php echo CategoryColours::attributes($option['colourStyle'] ?? ''); ?> data-filter-value="<?php echo esc_attr($slug); ?>" href="<?php echo esc_url($url); ?>" <?php if ($active) : ?>aria-current="true"<?php endif; ?>><?php echo esc_html($option['label']); ?></a></li>
             <?php endforeach; ?>
         </ul>
         <?php if ($options === []) : ?><p class="one-202x-query-filters__empty"><?php esc_html_e('No options available yet.', 'one-base-theme'); ?></p><?php endif; ?>
@@ -88,7 +89,7 @@ $hidden_fields = static function (string $name, mixed $value) use (&$hidden_fiel
                 <legend class="one-202x-query-filters__heading"><?php echo esc_html($heading); ?></legend>
                 <ul class="one-202x-query-filters__options">
                     <?php foreach ($options as $slug => $option) : ?>
-                        <li><label><input type="checkbox" name="<?php echo esc_attr($parameter); ?>[]" value="<?php echo esc_attr($slug); ?>" <?php checked(in_array((string) $slug, $selected, true)); ?>><span><?php echo esc_html($option['label']); ?></span></label></li>
+                        <li><label<?php echo CategoryColours::attributes($option['colourStyle'] ?? ''); ?>><input type="checkbox" name="<?php echo esc_attr($parameter); ?>[]" value="<?php echo esc_attr($slug); ?>" <?php checked(in_array((string) $slug, $selected, true)); ?>><span><?php echo esc_html($option['label']); ?></span></label></li>
                     <?php endforeach; ?>
                 </ul>
                 <div class="one-202x-query-filters__actions">

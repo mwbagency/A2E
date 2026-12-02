@@ -52,6 +52,35 @@ html {
     color: var(--wp--preset--color--contrast);
 }
 
+.wp-block-post-terms a[data-a2e-category-colour],
+.wp-block-categories-dropdown option[data-a2e-category-colour] {
+    background-color: var(--a2e-category-colour);
+    color: var(--a2e-category-ink);
+}
+
+.wp-block-post-terms a[data-a2e-category-colour] {
+    padding: 0.375rem 0.5rem;
+    border-radius: var(--wp--custom--radius--control);
+    box-decoration-break: clone;
+}
+
+:is(.wp-block-categories-list, .wp-block-tag-cloud) a[data-a2e-category-colour]::before,
+.wp-block-navigation-item__content[data-a2e-category-colour] > .wp-block-navigation-item__label::before {
+    display: inline-block;
+    inline-size: 0.65em;
+    block-size: 0.65em;
+    margin-inline-end: 0.4em;
+    border: 1px solid currentColor;
+    border-radius: 50%;
+    background: var(--a2e-category-colour);
+    content: "";
+}
+
+:is(.wp-block-term-name, .wp-block-query-title)[data-a2e-category-colour] {
+    border-inline-start: 0.15em solid var(--a2e-category-colour);
+    padding-inline-start: 0.4em;
+}
+
 /* Native touch/keyboard scrolling remains available. Snap resumes on release. */
 :is(
     .a2e-numbered-cards__track,

@@ -13,6 +13,7 @@ $components = [
     'Assets',
     'Blocks',
     'BlockStyles',
+    'CategoryColours',
     'PatternAssets',
     'Icons',
     'QueryLoops',

@@ -117,7 +117,11 @@ final class QueryFilters
             // creation order; ordinary category lists are ordered alphabetically.
             $terms = get_terms(['taxonomy' => $key, 'hide_empty' => false, 'orderby' => str_contains((string) ($attributes['className'] ?? ''), 'is-style-a2e-filter-buttons') ? 'term_id' : 'name', 'order' => 'ASC']);
             foreach (is_array($terms) ? $terms : [] as $term) {
-                $options[$term->slug] = ['label' => $term->name, 'value' => $term->term_id];
+                $options[$term->slug] = [
+                    'label' => $term->name,
+                    'value' => $term->term_id,
+                    'colourStyle' => CategoryColours::variables($term),
+                ];
             }
         } elseif ($kind === 'field') {
             // The editor provides exact stored values and optional readable labels.

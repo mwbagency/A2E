@@ -1,5 +1,7 @@
 <?php
 
+use One202x\Theme\CategoryColours;
+
 defined('ABSPATH') || exit;
 
 $post_id = absint($args['post_id'] ?? 0);
@@ -20,17 +22,28 @@ $date = (string) ($args['published_date'] ?? '');
 $datetime = (string) ($args['published_datetime'] ?? '');
 $post_type = get_post_type($post_id);
 $is_search = $layout === 'search';
-$taxonomy = $post_type === 'post' ? 'category' : $post_type . '_category';
+$taxonomy = match ($post_type) {
+    'post' => 'category',
+    'product' => 'product_cat',
+    default => $post_type . '_category',
+};
 $terms = !$is_search && taxonomy_exists($taxonomy) ? get_the_terms($post_id, $taxonomy) : false;
-$category_slug = is_array($terms) && isset($terms[0]->slug)
-    ? sanitize_html_class($terms[0]->slug)
-    : '';
+$category = is_array($terms) ? ($terms[0] ?? null) : null;
+if ($category && $label !== '') {
+    foreach ($terms as $term) {
+        if ($label === $term->name) {
+            $category = $term;
+            break;
+        }
+    }
+}
+$category_style = $category ? CategoryColours::variables($category) : '';
 // Search cards identify the content type, so mixed results remain easy to scan.
 if ($is_search && $label === '') {
     $label = $post_type === 'post' ? __('Knowledge Hub', 'one-base-theme') : (get_post_type_object($post_type)->labels->name ?? '');
 }
-if ($label === '' && is_array($terms)) {
-    $label = $terms[0]->name;
+if ($label === '' && $category) {
+    $label = $category->name;
 }
 $action = [];
 $booking_url = '';
@@ -96,7 +109,7 @@ $reading_minutes = max(1, (int) ceil($word_count / 200));
         <?php if ($number !== '') : ?><p class="one-202x-content-card__number"><?php echo esc_html($number); ?></p><?php endif; ?>
         <?php if (in_array($layout, ['resource', 'programme', 'course', 'search'], true) && ($label !== '' || $layout === 'resource')) : ?>
             <div class="one-202x-content-card__metadata">
-                <?php if ($label !== '') : ?><span class="one-202x-content-card__tag<?php if ($category_slug !== '') { echo ' is-category-' . esc_attr($category_slug); } ?>"><?php echo esc_html($label); ?></span><?php endif; ?>
+                <?php if ($label !== '') : ?><span class="one-202x-content-card__tag<?php if ($category) { echo ' is-category-' . esc_attr(sanitize_html_class($category->slug)); } ?>"<?php echo CategoryColours::attributes($category_style); ?>><?php echo esc_html($label); ?></span><?php endif; ?>
                 <?php if ($layout === 'resource') : ?><span class="one-202x-content-card__reading-time"><?php
                     /* translators: %d: estimated reading time in minutes. */
                     printf(esc_html__('%d min. read', 'one-base-theme'), $reading_minutes);
