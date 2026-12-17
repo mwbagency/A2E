@@ -1,4 +1,4 @@
-.one-202x-pattern-hero007_service-header {
+.wp-block-group.one-202x-pattern-hero007_service-header {
     & > .a2e-hero003__content {
         gap: 1.5rem;
     }
@@ -6,9 +6,10 @@
     /* The native Featured Image uses the same exported mask as the media hero. */
     & > .a2e-hero003__media {
         position: relative;
+        align-self: center;
         overflow: hidden;
         background: url("../../images/placeholders/a2e-square.png") center / cover;
-        mask-image: url("../../images/masks/hero-shape-2.png");
+        mask-image: var(--a2e-hero-mask);
         mask-mode: alpha;
         mask-repeat: no-repeat;
         mask-position: center;

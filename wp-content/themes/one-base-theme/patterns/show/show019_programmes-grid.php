@@ -28,7 +28,7 @@ defined('ABSPATH') || exit;
         <div class="wp-block-group a2e-programmes-grid__sidebar">
             <!-- wp:one-202x/query-filters {"source":"sort","heading":"Sort by"} /-->
             <?php foreach ([
-                'course_difficulty' => __('Difficulty', 'one-base-theme'),
+                'course_difficulty' => __('Level/framework', 'one-base-theme'),
                 'course_validation' => __('Validation (years)', 'one-base-theme'),
                 'course_duration' => __('Duration (hours)', 'one-base-theme'),
                 'course_price' => __('Price', 'one-base-theme'),
@@ -48,7 +48,7 @@ defined('ABSPATH') || exit;
             <!-- /wp:paragraph -->
             <!-- /wp:query-no-results -->
             <!-- wp:one-202x/query-results {"itemLabel":"courses"} -->
-            <!-- wp:one-202x/icon-button {"text":"Load more","showIcon":false,"iconPosition":"right","backgroundColor":"base","textColor":"contrast","className":"a2e-query-results__more"} -->
+            <!-- wp:one-202x/icon-button {"text":"Load more courses","showIcon":false,"iconPosition":"right","backgroundColor":"base","textColor":"contrast","className":"a2e-query-results__more"} -->
             <!-- wp:icon {"icon":"core/arrow-right","lock":{"move":true,"remove":true}} /-->
             <!-- /wp:one-202x/icon-button -->
             <!-- /wp:one-202x/query-results -->

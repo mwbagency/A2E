@@ -23,6 +23,53 @@
         & > * {
             margin: 0;
         }
+
+        & :is(.is-style-a2e-filter-buttons a, select) {
+            border-radius: 0.625rem;
+        }
+    }
+
+    & .a2e-programmes-grid__search {
+        display: flex;
+        order: 1;
+        align-items: center;
+        align-self: start;
+        inline-size: 100%;
+        gap: 1rem;
+        padding-block: 1rem;
+        border-block-end: 1px solid currentColor;
+
+        & input {
+            flex: 1;
+            min-inline-size: 0;
+            padding: 0;
+            border: 0;
+            color: inherit;
+            font: inherit;
+
+            &::placeholder {
+                color: inherit;
+                opacity: 1;
+            }
+        }
+
+        & button {
+            display: grid;
+            place-items: center;
+            padding: 0;
+            background: transparent;
+            color: inherit;
+            border: 0;
+            cursor: pointer;
+
+            &::before {
+                inline-size: 2rem;
+                block-size: 2rem;
+                background: currentColor;
+                mask: url("../../icons/a2e-search-bold.svg") center / contain no-repeat;
+                content: "";
+            }
+        }
     }
 
     & .a2e-programmes-grid__results > .wp-block-post-template {
@@ -35,6 +82,26 @@
         & > li {
             min-inline-size: 0;
             margin: 0;
+        }
+
+        & .one-202x-content-card--layout-programme {
+            min-block-size: 26.25rem;
+        }
+    }
+
+    & .a2e-query-results {
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: flex-start;
+        gap: var(--wp--preset--spacing--sm);
+
+        & [role="status"] {
+            order: -1;
+            margin-inline-end: auto;
+        }
+
+        & .a2e-query-results__more {
+            color: var(--wp--preset--color--contrast);
         }
     }
 
@@ -56,6 +123,15 @@
         & .a2e-programmes-grid__sidebar,
         & .a2e-programmes-grid__results > .wp-block-post-template {
             grid-template-columns: minmax(0, 1fr);
+        }
+
+        & .a2e-query-results {
+            flex-direction: column;
+            align-items: center;
+
+            & [role="status"] {
+                margin-inline-end: 0;
+            }
         }
     }
 }

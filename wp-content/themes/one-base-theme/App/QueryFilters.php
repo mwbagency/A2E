@@ -205,6 +205,18 @@ final class QueryFilters
                 $configuration['filters'][$config['source']] = $config;
             }
         }
+        // The catalogue's sort and search controls share the loop's URL prefix.
+        // Keep editorial restrictions on a pre-filtered loop intact.
+        if ($post_type === 'course' && isset($configuration['filters']['sort'])
+            && empty($query['search']) && in_array('one-202x-pattern-show019_programmes-grid',
+                explode(' ', (string) ($parsed_block['attrs']['className'] ?? '')), true)) {
+            $parameter = $prefix . '-search';
+            $term = $_GET[$parameter] ?? '';
+            $configuration['course_search'] = [
+                'parameter' => $parameter,
+                'term' => is_string($term) && !wp_is_serving_rest_request() ? sanitize_text_field(wp_unslash($term)) : '',
+            ];
+        }
         // Child filters, Post Templates and Query Results receive this through query context.
         $query[self::CONTEXT_KEY] = $configuration;
         $parsed_block['attrs']['query'] = $query;
@@ -238,6 +250,9 @@ final class QueryFilters
         $configuration = $query[self::CONTEXT_KEY] ?? null;
         if (!is_array($configuration)) {
             return $args;
+        }
+        if (($configuration['course_search']['term'] ?? '') !== '') {
+            $args['s'] = $configuration['course_search']['term'];
         }
         $tax = $meta = [];
         foreach ($configuration['filters'] as $filter) {

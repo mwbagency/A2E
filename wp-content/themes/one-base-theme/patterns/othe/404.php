@@ -5,23 +5,20 @@
  * Inserter: no
  */
 
-defined( 'ABSPATH' ) || exit;
-?>
+defined('ABSPATH') || exit;
 
-<!-- wp:heading {"level":1} -->
-<h1 class="wp-block-heading"><?php esc_html_e( 'Page not found', 'one-base-theme' ); ?></h1>
-<!-- /wp:heading -->
-
-<!-- wp:paragraph -->
-<p><?php esc_html_e( 'Sorry, we could not find the page you are looking for. Try a search or return to the home page.', 'one-base-theme' ); ?></p>
-<!-- /wp:paragraph -->
-
-<!-- wp:search {"label":<?php echo wp_json_encode( __( 'Search this site', 'one-base-theme' ), JSON_HEX_TAG | JSON_HEX_AMP ); ?>,"buttonText":<?php echo wp_json_encode( __( 'Search', 'one-base-theme' ), JSON_HEX_TAG | JSON_HEX_AMP ); ?>} /-->
-
-<!-- wp:buttons -->
-<div class="wp-block-buttons">
-    <!-- wp:button -->
-    <div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="<?php echo esc_url( home_url( '/' ) ); ?>"><?php esc_html_e( 'Return home', 'one-base-theme' ); ?></a></div>
-    <!-- /wp:button -->
-</div>
-<!-- /wp:buttons -->
+get_template_part('pattern-layouts/centred-intro', null, [
+    'root_attributes' => ['className' => 'one-202x-pattern-cont009_centred-intro', 'layout' => ['type' => 'default']],
+    'root_class' => 'wp-block-group one-202x-pattern-cont009_centred-intro',
+    'eyebrow' => __('Error 404', 'one-base-theme'),
+    'heading_level' => 1,
+    'heading' => __('Page not found', 'one-base-theme'),
+    'description' => __('The link you followed may be broken, or the page may have been removed.', 'one-base-theme'),
+    'buttons' => [[
+        'className' => 'a2e-button',
+        'showIcon' => false,
+        'iconPosition' => 'right',
+        'text' => __('Go back home', 'one-base-theme'),
+        'url' => home_url('/'),
+    ]],
+]);

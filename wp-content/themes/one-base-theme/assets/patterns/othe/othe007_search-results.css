@@ -91,6 +91,14 @@
         }
     }
 
+    & .one-202x-content-card--layout-search {
+        border-radius: 0;
+    }
+
+    & .one-202x-pattern-cont008_support-card {
+        border-radius: 2px;
+    }
+
     & .wp-block-post-template {
         display: grid;
         gap: 1.5rem;

@@ -33,7 +33,7 @@
     }
 
     & .wp-block-post-template {
-        gap: 0;
+        gap: 1.5rem 0;
         margin-block: 0;
 
         & > li {
@@ -43,11 +43,17 @@
     }
 
     & .one-202x-content-card--layout-resource {
-        border-color: transparent;
+        padding: calc(1.25rem - 2px);
+        border: 2px solid transparent;
+        overflow-wrap: anywhere;
 
         &:hover,
         &:focus-within {
-            border-color: currentColor;
+            border-color: var(--wp--preset--color--yellow);
+        }
+
+        & .one-202x-content-card__media {
+            border-radius: 1.25rem;
         }
 
         & .one-202x-content-card__image {

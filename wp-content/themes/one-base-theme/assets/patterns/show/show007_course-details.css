@@ -9,7 +9,6 @@
         gap: 0.5rem;
         padding: 1rem;
         border: 1px solid var(--wp--preset--color--contrast);
-        border-radius: var(--wp--custom--radius--card);
         background: var(--wp--preset--color--base);
         color: var(--wp--preset--color--contrast);
 
@@ -32,7 +31,16 @@
     }
 
     & > .wp-block-details {
-        margin-block-start: 1rem;
+        border-radius: 0;
+
+        &[open] > summary {
+            padding-block-start: 1rem;
+        }
+    }
+
+    & > :is(.one-202x-course-details__heading, .wp-block-details) + .wp-block-details {
+        margin-block-start: 0;
+        border-block-start: 0;
     }
 }
 

@@ -1,7 +1,33 @@
 .one-202x-pattern-page007_post {
     & .a2e-post-article {
-        padding-block: 2.5rem;
+        padding-block: 2.75rem;
         padding-inline: var(--a2e-section-inset);
+
+        & > * {
+            margin-block: 0;
+        }
+
+        & > .a2e-post-article__image:not(:first-child),
+        & > .a2e-post-article__content:not(:first-child) {
+            margin-block-start: clamp(2rem, 4vw, 3.625rem);
+        }
+    }
+
+    & .a2e-post-article__details {
+        font-size: var(--wp--preset--font-size--small);
+        line-height: 1.25;
+        letter-spacing: 0;
+
+        & dt {
+            font-size: var(--wp--preset--font-size--h-6);
+            line-height: 1.2;
+        }
+    }
+
+    & .a2e-post-article__image img {
+        display: block;
+        inline-size: 100%;
+        block-size: auto;
     }
 
     /* Style native article blocks without changing cards or other patterns. */
@@ -15,14 +41,10 @@
             margin-block: 0 1rem;
         }
 
-        & > :last-child {
-            margin-block-end: 0;
-        }
-
         & > h2 {
-            margin-block: 2rem 1.5rem;
+            margin-block: 1.5rem;
             font-size: var(--wp--preset--font-size--h-3);
-            font-weight: var(--wp--custom--typography--font-weight--semibold);
+            font-weight: var(--wp--custom--typography--font-weight--regular);
             line-height: 1.047619;
             letter-spacing: 0;
         }
@@ -77,6 +99,14 @@
             inline-size: 100%;
             block-size: auto;
         }
+
+        & > :first-child {
+            margin-block-start: 0;
+        }
+
+        & > :last-child {
+            margin-block-end: 0;
+        }
     }
 
     & .a2e-post-article__byline {
@@ -119,9 +149,18 @@
     & > .one-202x-pattern-show011_content-feed {
         padding-block: 2.5rem;
 
+        & .a2e-content-feed__description {
+            justify-content: flex-end;
+        }
+
         & > .wp-block-query {
             margin-block-start: 2.5rem;
         }
+    }
+
+    /* A lone case study has no other records to recommend. */
+    .wp-site-blocks & > .one-202x-pattern-show011_content-feed:not(:has(.wp-block-post-template > li)) {
+        display: none;
     }
 
     @media (width <= 37.5rem) {

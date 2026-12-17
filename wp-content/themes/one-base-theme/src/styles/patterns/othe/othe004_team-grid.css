@@ -1,0 +1,26 @@
+/* The saved Leadership query already uses the native responsive three-column grid. */
+.one-202x-pattern-othe004_team-grid {
+    & > .wp-block-heading {
+        margin-block: 0 clamp(2rem, 3.5vw, 3.125rem);
+    }
+
+    & > .wp-block-post-template {
+        margin-block: 0;
+    }
+
+    & .one-202x-content-card--team-member {
+        border-radius: 0;
+
+        & .one-202x-content-card__content {
+            inline-size: 100%;
+            max-inline-size: 21.08625rem;
+            align-self: center;
+            overflow-wrap: anywhere;
+        }
+
+        & .one-202x-content-card__media {
+            max-inline-size: 23rem;
+            margin-inline: auto;
+        }
+    }
+}

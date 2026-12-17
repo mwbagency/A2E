@@ -15,6 +15,8 @@ final class CaseStudyPostType
 
     public function register(): void
     {
+        // A published landing page takes precedence when the site has one.
+        $landing_page = get_page_by_path('case-studies', OBJECT, ['page']);
         register_post_type(
             self::POST_TYPE,
             [
@@ -26,8 +28,7 @@ final class CaseStudyPostType
                 ],
                 'public' => true,
                 'show_in_rest' => true,
-                // The editable Case Studies page owns the listing URL.
-                'has_archive' => false,
+                'has_archive' => !$landing_page || $landing_page->post_status !== 'publish',
                 'rewrite' => [
                     'slug' => 'case-studies',
                 ],

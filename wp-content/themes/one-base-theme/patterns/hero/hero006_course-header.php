@@ -18,9 +18,9 @@ defined('ABSPATH') || exit;
     <!-- wp:group {"className":"a2e-course-hero__facts","layout":{"type":"flex","flexWrap":"wrap","verticalAlignment":"top"}} -->
     <div class="wp-block-group a2e-course-hero__facts">
         <?php foreach ([
-            'certification_validity' => __('Start Date', 'one-base-theme'),
+            'certification_validity' => __('Certification validity', 'one-base-theme'),
             'duration' => __('Duration', 'one-base-theme'),
-            'difficulty' => __('Difficulty', 'one-base-theme'),
+            'difficulty' => __('Level/framework', 'one-base-theme'),
         ] as $field => $label) : ?>
         <!-- wp:group {"className":"a2e-course-hero__fact","layout":{"type":"default"}} -->
         <div class="wp-block-group a2e-course-hero__fact">

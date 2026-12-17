@@ -6,9 +6,15 @@ defined('ABSPATH') || exit;
 <p class="has-text-align-center is-style-eyebrow"><?php echo wp_kses_post($args['eyebrow']); ?></p>
 <!-- /wp:paragraph -->
 
+<?php if (($args['heading_level'] ?? 2) === 1) : ?>
+<!-- wp:heading {"textAlign":"center","level":1,"className":"a2e-centred-intro__title","fontSize":"h-2"} -->
+<h1 class="wp-block-heading has-text-align-center a2e-centred-intro__title has-h-2-font-size"><?php echo wp_kses_post($args['heading']); ?></h1>
+<!-- /wp:heading -->
+<?php else : ?>
 <!-- wp:heading {"textAlign":"center","className":"a2e-centred-intro__title","fontSize":"h-2"} -->
 <h2 class="wp-block-heading has-text-align-center a2e-centred-intro__title has-h-2-font-size"><?php echo wp_kses_post($args['heading']); ?></h2>
 <!-- /wp:heading -->
+<?php endif; ?>
 
 <?php if (isset($args['description'])) : ?>
 <!-- wp:paragraph {"align":"center","className":"a2e-centred-intro__description","fontSize":"body"} -->

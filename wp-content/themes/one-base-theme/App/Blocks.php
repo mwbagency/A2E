@@ -65,6 +65,9 @@ final class Blocks
     {
         // Metadata registration happens on init, before WordPress renders page content.
         add_action('init', [$this, 'register']);
+        add_filter('render_block_core/post-content', [$this, 'course_navigation'], 10, 2);
+        add_filter('block_bindings_source_value', [$this, 'service_hero_summary'], 10, 4);
+        add_filter('render_block_core/group', [$this, 'service_hero_links'], 10, 2);
         add_filter('block_core_navigation_render_inner_blocks', [$this, 'linked_dropdown_context'], 20);
         add_filter('render_block_core/navigation', [$this, 'linked_dropdown_interactivity'], 20);
         add_filter(
@@ -73,6 +76,84 @@ final class Blocks
             10,
             2
         );
+    }
+
+    /** Follow the order of the actual section anchors in this course's editable content. */
+    public function course_navigation(string $content, array $block): string
+    {
+        if (($block['attrs']['className'] ?? '') !== 'a2e-course-sections' || !is_singular('course')) {
+            return $content;
+        }
+
+        $labels = [
+            'overview' => __('Overview', 'one-base-theme'),
+            'framework-specifications' => __('Framework Specifications', 'one-base-theme'),
+            'add-ons' => __('Add-ons', 'one-base-theme'),
+            'testimonials' => __('Testimonials', 'one-base-theme'),
+            'training-team' => __('Training team', 'one-base-theme'),
+            'corporate-booking' => __('Corporate booking', 'one-base-theme'),
+            'course-faqs' => __('FAQs', 'one-base-theme'),
+        ];
+        $links = [];
+        $tags = new \WP_HTML_Tag_Processor($content);
+        while ($tags->next_tag()) {
+            $id = $tags->get_attribute('id');
+            if (is_string($id) && isset($labels[$id])) {
+                $links[$id] = sprintf('<a href="#%s">%s</a>', esc_attr($id), esc_html($labels[$id]));
+            }
+        }
+        if (count($links) < 2) {
+            return $content;
+        }
+
+        return sprintf(
+            '<nav class="a2e-course-navigation alignfull" aria-label="%s">%s</nav>',
+            esc_attr__('Course sections', 'one-base-theme'),
+            implode('', $links)
+        ) . $content;
+    }
+
+    /** Use the editor's manual excerpt when the service has no separate ACF summary. */
+    public function service_hero_summary(mixed $value, string $source, array $args, \WP_Block $block): mixed
+    {
+        if ($source !== 'acf/field' || ($args['key'] ?? '') !== 'field_one202x_service_details_summary'
+            || ($block->attributes['className'] ?? '') !== 'a2e-hero003__description'
+            || trim((string) $value) !== '' || !is_singular('service')) {
+            return $value;
+        }
+        $post = get_queried_object();
+        return $post instanceof \WP_Post && has_excerpt($post)
+            ? esc_html(wp_strip_all_tags($post->post_excerpt))
+            : $value;
+    }
+
+    /** Keep the service header useful if a course list or enquiry section is omitted. */
+    public function service_hero_links(string $content, array $block): string
+    {
+        if (($block['attrs']['tagName'] ?? '') !== 'main' || !is_singular('service')) {
+            return $content;
+        }
+
+        $fallbacks = ['#service-courses' => '/courses/', '#service-enquiry' => '/contact-us/'];
+        $tags = new \WP_HTML_Tag_Processor($content);
+        while ($tags->next_tag()) {
+            $id = $tags->get_attribute('id');
+            if (is_string($id)) {
+                unset($fallbacks['#' . $id]);
+                if (!$fallbacks) {
+                    return $content;
+                }
+            }
+        }
+
+        $tags = new \WP_HTML_Tag_Processor($content);
+        while ($tags->next_tag(['tag_name' => 'A', 'class_name' => 'a2e-service-hero__action'])) {
+            $href = $tags->get_attribute('href');
+            if (is_string($href) && isset($fallbacks[$href])) {
+                $tags->set_attribute('href', home_url($fallbacks[$href]));
+            }
+        }
+        return $tags->get_updated_html();
     }
 
     /** Keep the parent URL and give linked dropdowns their own native toggle button. */

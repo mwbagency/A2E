@@ -8,9 +8,9 @@
 defined( 'ABSPATH' ) || exit;
 ?>
 
-<!-- wp:query {"query":{"inherit":true},"align":"wide"} -->
-<div class="wp-block-query alignwide">
-    <!-- wp:post-template {"layout":{"type":"default"}} -->
+<!-- wp:query {"query":{"inherit":true},"align":"full","className":"one-202x-pattern-show011_content-feed a2e-filtered-listing__results"} -->
+<div class="wp-block-query alignfull one-202x-pattern-show011_content-feed a2e-filtered-listing__results">
+    <!-- wp:post-template {"layout":{"type":"grid","columnCount":4}} -->
     <!-- wp:one-202x/content-card {"headingLevel":2} /-->
     <!-- /wp:post-template -->
 

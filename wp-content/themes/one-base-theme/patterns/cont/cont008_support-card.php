@@ -36,9 +36,9 @@ defined('ABSPATH') || exit;
         <!-- wp:group {"className":"one-202x-support-card__links","layout":{"type":"default"}} -->
         <div class="wp-block-group one-202x-support-card__links">
         <?php foreach ([
-            [__('Knowledge Hub', 'one-base-theme'), home_url('/news/')],
-            [__('Our Services', 'one-base-theme'), ''],
-            [__('About Us', 'one-base-theme'), ''],
+            [__('Knowledge Hub', 'one-base-theme'), home_url('/knowledge-hub/')],
+            [__('Our Services', 'one-base-theme'), home_url('/our-services/')],
+            [__('About Us', 'one-base-theme'), home_url('/about-us/')],
         ] as [$link_label, $link_url]) : ?>
             <!-- wp:one-202x/icon-button {"text":<?php echo wp_json_encode($link_label, JSON_HEX_TAG | JSON_HEX_AMP); ?>,"url":<?php echo wp_json_encode($link_url, JSON_HEX_TAG | JSON_HEX_AMP); ?>,"iconPosition":"right","className":"is-style-icon-link"} -->
                 <!-- wp:icon {"icon":"one-202x/a2e-chevron-right","lock":{"move":true,"remove":true}} /-->

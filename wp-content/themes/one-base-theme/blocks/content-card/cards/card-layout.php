@@ -49,6 +49,16 @@ $action = [];
 $booking_url = '';
 $action_url = $url;
 $action_label = __('Read more', 'one-base-theme');
+$client_name = '';
+
+if ($post_type === 'case_study' && $layout === 'resource') {
+    $action_label = __('View case study', 'one-base-theme');
+    if (class_exists(\One202x\CaseStudies\CaseStudyValues::class)) {
+        $values = (new \One202x\CaseStudies\CaseStudyValues())->all($post_id, [], ['source' => 'content_card']);
+        $client_name = trim((string) ($values['client_name'] ?? ''));
+        $excerpt = trim((string) ($values['summary'] ?? '')) ?: $excerpt;
+    }
+}
 
 if (!$is_search && $post_type === 'course' && class_exists(\One202x\Courses\CourseValues::class)) {
     $values = (new \One202x\Courses\CourseValues())->all($post_id, [], ['source' => 'content_card']);
@@ -97,13 +107,20 @@ if ($is_search) {
     $action_target = '';
 }
 $show_image = $image !== '' && !in_array($layout, ['page-solid', 'course', 'search'], true);
-$show_excerpt = !in_array($layout, ['page-image', 'resource', 'product', 'programme'], true);
+$show_excerpt = ($post_type === 'case_study' && $layout === 'resource')
+    || !in_array($layout, ['page-image', 'resource', 'product', 'programme'], true);
 $word_count = str_word_count(wp_strip_all_tags(strip_shortcodes((string) get_post_field('post_content', $post_id))));
 $reading_minutes = max(1, (int) ceil($word_count / 200));
 ?>
 <article <?php echo $args['wrapper_attributes']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
     <?php if ($show_image) : ?>
-        <div class="one-202x-content-card__media"><?php echo $image; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></div>
+        <div class="one-202x-content-card__media">
+            <?php if ($layout === 'resource' && $url !== '') : ?>
+                <a href="<?php echo esc_url($url); ?>" tabindex="-1" aria-hidden="true"><?php echo $image; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></a>
+            <?php else : ?>
+                <?php echo $image; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+            <?php endif; ?>
+        </div>
     <?php endif; ?>
     <div class="one-202x-content-card__content">
         <?php if ($number !== '') : ?><p class="one-202x-content-card__number"><?php echo esc_html($number); ?></p><?php endif; ?>
@@ -122,6 +139,7 @@ $reading_minutes = max(1, (int) ceil($word_count / 200));
                 <?php if ($detail !== '') : ?><p><?php echo esc_html($detail); ?></p><?php endif; ?>
             </div>
         <?php endif; ?>
+        <?php if ($client_name !== '') : ?><p class="one-202x-content-card__eyebrow"><?php echo esc_html($client_name); ?></p><?php endif; ?>
         <<?php echo esc_attr($heading_tag); ?> class="one-202x-content-card__title">
             <?php if ($url !== '') : ?><a href="<?php echo esc_url($url); ?>"><?php echo esc_html($title); ?></a><?php else : ?><?php echo esc_html($title); ?><?php endif; ?>
         </<?php echo esc_attr($heading_tag); ?>>

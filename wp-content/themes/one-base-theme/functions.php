@@ -15,6 +15,7 @@ $components = [
     'BlockStyles',
     'CategoryColours',
     'PatternAssets',
+    'Products',
     'Icons',
     'QueryLoops',
     'QueryFilters',

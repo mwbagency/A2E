@@ -1,0 +1,38 @@
+<!-- wp:template-part {"slug":"head","tagName":"header"} /-->
+
+<!-- wp:group {"tagName":"main","layout":{"type":"default"}} -->
+<main class="wp-block-group">
+    <!-- wp:query {"enhancedPagination":true,"query":{"perPage":8,"postType":"case_study","order":"desc","orderBy":"date","sticky":"ignore","inherit":false},"align":"full","className":"one-202x-pattern-hero004_filtered-listing","layout":{"type":"default"}} -->
+    <div class="wp-block-query alignfull one-202x-pattern-hero004_filtered-listing">
+        <!-- wp:group {"className":"a2e-filtered-listing__intro","backgroundColor":"contrast","textColor":"base","layout":{"type":"default"}} -->
+        <div class="wp-block-group a2e-filtered-listing__intro has-base-color has-contrast-background-color has-text-color has-background">
+            <!-- wp:query-title {"type":"archive","showPrefix":false,"level":1,"className":"a2e-filtered-listing__title","fontSize":"h-2"} /-->
+            <!-- wp:paragraph -->
+            <p>Explore how we work with healthcare teams to deliver training and clinical services.</p>
+            <!-- /wp:paragraph -->
+        </div>
+        <!-- /wp:group -->
+        <!-- wp:one-202x/query-filters {"heading":"Case study categories","allLabel":"All case studies","className":"is-style-a2e-category-tabs a2e-filtered-listing__filters"} /-->
+        <!-- wp:group {"className":"a2e-filtered-listing__results one-202x-pattern-show011_content-feed","layout":{"type":"default"}} -->
+        <div class="wp-block-group a2e-filtered-listing__results one-202x-pattern-show011_content-feed">
+            <!-- wp:post-template {"layout":{"type":"grid","columnCount":4}} -->
+                <!-- wp:one-202x/content-card {"headingLevel":2} /-->
+            <!-- /wp:post-template -->
+            <!-- wp:query-no-results -->
+                <!-- wp:paragraph -->
+                <p>No case studies are available for this selection.</p>
+                <!-- /wp:paragraph -->
+            <!-- /wp:query-no-results -->
+            <!-- wp:one-202x/query-results {"itemLabel":"case studies"} -->
+                <!-- wp:one-202x/icon-button {"text":"Load more case studies","showIcon":false,"iconPosition":"right","backgroundColor":"base","textColor":"contrast","className":"a2e-query-results__more"} -->
+                    <!-- wp:icon {"icon":"core/arrow-right","lock":{"move":true,"remove":true}} /-->
+                <!-- /wp:one-202x/icon-button -->
+            <!-- /wp:one-202x/query-results -->
+        </div>
+        <!-- /wp:group -->
+    </div>
+    <!-- /wp:query -->
+</main>
+<!-- /wp:group -->
+
+<!-- wp:template-part {"slug":"footer","tagName":"footer"} /-->

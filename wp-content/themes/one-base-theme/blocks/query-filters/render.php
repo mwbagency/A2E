@@ -105,3 +105,19 @@ $hidden_fields = static function (string $name, mixed $value) use (&$hidden_fiel
         } ?>
     </form>
 </div>
+<?php if ($source === 'sort' && isset($parent['course_search'])) :
+    $search = $parent['course_search'];
+    $search_id = $filter_id . '-search';
+    $search_action = remove_query_arg(array_keys($request_values)) . '#' . rawurlencode($search_id);
+    ?>
+    <form id="<?php echo esc_attr($search_id); ?>" role="search" class="a2e-programmes-grid__search" method="get" action="<?php echo esc_url($search_action); ?>"
+        <?php if (!empty($block->context['enhancedPagination'])) : ?>data-wp-interactive="one-202x/query-filters" data-wp-on--submit="actions.navigate"<?php endif; ?>>
+        <input type="search" name="<?php echo esc_attr($search['parameter']); ?>" value="<?php echo esc_attr($search['term']); ?>" aria-label="<?php esc_attr_e('Search courses', 'one-base-theme'); ?>" placeholder="<?php esc_attr_e('Search', 'one-base-theme'); ?>">
+        <button type="submit" aria-label="<?php esc_attr_e('Search courses', 'one-base-theme'); ?>"></button>
+        <?php foreach ($request_values as $name => $value) {
+            if ((string) $name !== $search['parameter'] && (string) $name !== $page_parameter) {
+                $hidden_fields((string) $name, $value);
+            }
+        } ?>
+    </form>
+<?php endif; ?>

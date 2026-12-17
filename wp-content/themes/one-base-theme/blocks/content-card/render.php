@@ -35,7 +35,7 @@ if ($card_style === 'auto') {
         'page', 'service' => has_post_thumbnail($post_id) ? 'page-image' : 'page-solid',
         'event' => 'course',
         'course' => 'programme',
-        'post' => 'resource',
+        'post', 'case-study' => 'resource',
         'product' => 'product',
         default => 'auto',
     };

@@ -1,0 +1,68 @@
+.one-202x-pattern-page003_testimonials {
+    &.one-202x-pattern-hero004_filtered-listing > .a2e-filtered-listing__intro {
+        padding-block-end: clamp(3rem, 8.75vw, 7.875rem);
+    }
+
+    &.a2e-testimonials-page__grid {
+        padding-inline: var(--a2e-section-inset);
+
+        & > .wp-block-post-template {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: var(--wp--preset--spacing--md);
+            margin: 0;
+        }
+
+        & .one-202x-quote {
+            position: relative;
+            min-block-size: 40.375rem;
+            overflow-wrap: anywhere;
+        }
+
+        & .one-202x-quote::before {
+            --join-width: min(44px, var(--a2e-section-inset));
+
+            content: "";
+            position: absolute;
+            inset-inline-start: calc(var(--join-width) * -10 / 11 - 0.5px);
+            inset-block-end: 3rem;
+            inline-size: var(--join-width);
+            aspect-ratio: 44 / 60;
+            background: url("../../images/design/testimonial-puzzle-join.svg") center / contain no-repeat;
+            pointer-events: none;
+        }
+
+        & .one-202x-quote__image {
+            inline-size: 6.3125rem;
+        }
+
+        & .one-202x-quote__name {
+            color: var(--wp--preset--color--accent);
+        }
+
+        &.a2e-testimonials-page__grid--continued {
+            padding-block-end: 4.5rem;
+        }
+
+        @media (--tablet-down) {
+            & > .wp-block-post-template {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            & .one-202x-quote {
+                min-block-size: 0;
+                padding: var(--wp--preset--spacing--md);
+            }
+        }
+
+        @media (--mobile) {
+            & > .wp-block-post-template {
+                grid-template-columns: minmax(0, 1fr);
+            }
+
+            &.a2e-testimonials-page__grid--continued {
+                padding-block-end: 3rem;
+            }
+        }
+    }
+}

@@ -23,10 +23,10 @@ defined('ABSPATH') || exit;
 
             <!-- wp:group {"className":"a2e-hero003__actions a2e-button-group","layout":{"type":"flex","flexWrap":"wrap"},"style":{"spacing":{"blockGap":"var:preset|spacing|sm"}}} -->
             <div class="wp-block-group a2e-hero003__actions a2e-button-group">
-                <!-- wp:one-202x/icon-button {"className":"a2e-button","showIcon":false,"iconPosition":"right","text":<?php echo wp_json_encode(__('Enquire Now', 'one-base-theme'), JSON_HEX_TAG | JSON_HEX_AMP); ?>,"url":"#service-enquiry"} -->
+                <!-- wp:one-202x/icon-button {"className":"a2e-button a2e-service-hero__action","showIcon":false,"iconPosition":"right","text":<?php echo wp_json_encode(__('Enquire Now', 'one-base-theme'), JSON_HEX_TAG | JSON_HEX_AMP); ?>,"url":"#service-enquiry"} -->
                     <!-- wp:icon {"icon":"core/arrow-right","lock":{"move":true,"remove":true}} /-->
                 <!-- /wp:one-202x/icon-button -->
-                <!-- wp:one-202x/icon-button {"className":"is-style-outline a2e-button","borderColor":"accent","showIcon":false,"iconPosition":"right","text":<?php echo wp_json_encode(__('Explore Instructor Courses', 'one-base-theme'), JSON_HEX_TAG | JSON_HEX_AMP); ?>,"url":"#service-courses"} -->
+                <!-- wp:one-202x/icon-button {"className":"is-style-outline a2e-button a2e-service-hero__action","borderColor":"accent","showIcon":false,"iconPosition":"right","text":<?php echo wp_json_encode(__('Explore courses', 'one-base-theme'), JSON_HEX_TAG | JSON_HEX_AMP); ?>,"url":"#service-courses"} -->
                     <!-- wp:icon {"icon":"core/arrow-right","lock":{"move":true,"remove":true}} /-->
                 <!-- /wp:one-202x/icon-button -->
             </div>

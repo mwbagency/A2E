@@ -1,7 +1,7 @@
 .one-202x-pattern-hero006_course-header {
     min-block-size: 37.86125rem;
     padding-block: 6.75rem;
-    padding-inline: max(clamp(1.25rem, 8.3333vw, 7.5rem), var(--a2e-section-inset));
+    padding-inline: max(clamp(1.25rem, 8.3333vw, 7.5rem), calc((100% - 75rem) / 2));
     background: var(--wp--preset--color--base);
     color: var(--wp--preset--color--base);
 
@@ -73,6 +73,10 @@
             min-inline-size: 11.6875rem;
         }
 
+        &:nth-child(2) {
+            min-inline-size: 5.25rem;
+        }
+
         &:not(:has(.a2e-course-hero__value:not(:empty))) {
             display: none;
         }
@@ -111,5 +115,45 @@
         & > .wp-block-cover__background {
             opacity: 0;
         }
+    }
+}
+
+.a2e-course-navigation {
+    display: flex;
+    align-items: center;
+    gap: 1.75rem;
+    padding: 1rem var(--a2e-section-inset);
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+    scrollbar-width: thin;
+    background: rgb(17 17 17 / 60%);
+    color: var(--wp--preset--color--base);
+
+    & a {
+        flex: none;
+        padding-block: calc(0.75rem + var(--wp--custom--button--label-offset)) calc(0.75rem - var(--wp--custom--button--label-offset));
+        color: inherit;
+        font-size: var(--wp--preset--font-size--body);
+        line-height: 1.4;
+        letter-spacing: 0.5px;
+        text-decoration: none;
+        white-space: nowrap;
+
+        &:hover {
+            text-decoration: underline;
+            text-underline-offset: 0.2em;
+        }
+
+        &:focus-visible {
+            outline-offset: -3px;
+        }
+    }
+
+    & a[aria-current="location"],
+    &:not(:has([aria-current])) a:first-child {
+        padding-inline: 1.5rem;
+        border-radius: var(--wp--custom--radius--control);
+        background: var(--wp--preset--color--base);
+        color: var(--wp--preset--color--contrast);
     }
 }
