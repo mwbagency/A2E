@@ -113,9 +113,17 @@ final class QueryFilters
         }
         $options = [];
         if ($kind === 'taxonomy') {
-            // Keep empty terms visible as choices. Button-style range filters use
-            // creation order; ordinary category lists are ordered alphabetically.
-            $terms = get_terms(['taxonomy' => $key, 'hide_empty' => false, 'orderby' => str_contains((string) ($attributes['className'] ?? ''), 'is-style-a2e-filter-buttons') ? 'term_id' : 'name', 'order' => 'ASC']);
+            // News tabs should only lead to published articles. Catalogue filters
+            // retain their full set of choices, including empty course ranges.
+            $classes = explode(' ', (string) ($attributes['className'] ?? ''));
+            $news_tabs = $post_type === 'post' && $key === 'category'
+                && in_array('is-style-a2e-category-tabs', $classes, true);
+            $terms = get_terms([
+                'taxonomy' => $key,
+                'hide_empty' => $news_tabs,
+                'orderby' => in_array('is-style-a2e-filter-buttons', $classes, true) ? 'term_id' : 'name',
+                'order' => 'ASC',
+            ]);
             foreach (is_array($terms) ? $terms : [] as $term) {
                 $options[$term->slug] = [
                     'label' => $term->name,
