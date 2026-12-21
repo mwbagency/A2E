@@ -3,17 +3,11 @@
         gap: 1.5rem;
     }
 
-    /* The native Featured Image uses the same exported mask as the media hero. */
     & > .a2e-hero003__media {
         position: relative;
         align-self: center;
         overflow: hidden;
         background: url("../../images/placeholders/a2e-square.png") center / cover;
-        mask-image: var(--a2e-hero-mask);
-        mask-mode: alpha;
-        mask-repeat: no-repeat;
-        mask-position: center;
-        mask-size: contain;
 
         & .wp-block-post-featured-image {
             position: absolute;

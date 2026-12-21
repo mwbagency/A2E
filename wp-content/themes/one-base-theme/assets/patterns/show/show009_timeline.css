@@ -7,7 +7,8 @@
     & > .wp-block-tab-list {
         display: flex;
         flex-wrap: nowrap;
-        gap: clamp(2.5rem, 13.1944vw, 11.875rem);
+        gap: clamp(1.5rem, 4vw, 3rem);
+        justify-content: space-between;
         margin-block: 0;
         padding-inline-end: 0;
         overflow-x: auto;

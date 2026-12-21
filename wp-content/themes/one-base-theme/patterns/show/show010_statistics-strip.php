@@ -11,9 +11,9 @@
 defined('ABSPATH') || exit;
 
 $statistics = [
-    ['350+', __('Clinical Instructors Nationwide', 'one-base-theme'), 'one-202x-solid/location'],
-    ['3,000+', __('Courses Delivered Annually', 'one-base-theme'), 'one-202x-solid/book'],
-    ['40,000+', __('Candidates Trained Each Year', 'one-base-theme'), 'one-202x-solid/badge'],
+    ['350+', __('Clinical Instructors Nationwide', 'one-base-theme'), 'one-202x/a2e-puzzle'],
+    ['3,000+', __('Courses Delivered Annually', 'one-base-theme'), 'one-202x/a2e-puzzle'],
+    ['40,000+', __('Candidates Trained Each Year', 'one-base-theme'), 'one-202x/a2e-puzzle'],
 ];
 ?>
 <!-- wp:group {"align":"full","className":"one-202x-pattern-show010_statistics-strip","backgroundColor":"base","textColor":"contrast","layout":{"type":"default"}} -->

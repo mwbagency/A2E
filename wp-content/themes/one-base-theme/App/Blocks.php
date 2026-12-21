@@ -67,8 +67,10 @@ final class Blocks
         add_action('init', [$this, 'register']);
         add_filter('render_block_core/post-title', [$this, 'course_hero_title'], 10, 2);
         add_filter('render_block_core/post-content', [$this, 'course_navigation'], 10, 2);
+        add_filter('block_bindings_source_value', [$this, 'course_enquiry_price'], 10, 4);
         add_filter('block_bindings_source_value', [$this, 'service_hero_summary'], 10, 4);
         add_filter('render_block_core/group', [$this, 'service_hero_links'], 10, 2);
+        add_filter('render_block_core/group', [$this, 'article_author'], 10, 2);
         add_filter('block_core_navigation_render_inner_blocks', [$this, 'linked_dropdown_context'], 20);
         add_filter('render_block_core/navigation', [$this, 'linked_dropdown_interactivity'], 20);
         add_filter(
@@ -77,6 +79,18 @@ final class Blocks
             10,
             2
         );
+    }
+
+    /** The import account is not an editorial credit. Keep guest credits in the article itself. */
+    public function article_author(string $content, array $block): string
+    {
+        if (($block['attrs']['className'] ?? '') !== 'a2e-post-article__author' || !is_singular('post')) {
+            return $content;
+        }
+
+        $author_id = (int) get_post_field('post_author', get_queried_object_id());
+        $name = trim((string) get_the_author_meta('display_name', $author_id));
+        return $name === '' || strcasecmp($name, 'developer') === 0 ? '' : $content;
     }
 
     /** Break after a course acronym only when the title includes its expansion. */
@@ -122,6 +136,18 @@ final class Blocks
             esc_attr__('Course sections', 'one-base-theme'),
             implode('', $links)
         ) . $content;
+    }
+
+    /** Leave the editor's price empty until a rate is supplied. Never infer a fee from a filter band. */
+    public function course_enquiry_price(mixed $value, string $source, array $args, \WP_Block $block): mixed
+    {
+        if ($source === 'acf/field' && ($args['key'] ?? '') === 'field_one202x_course_details_price'
+            && in_array('a2e-course-profile__price', explode(' ', $block->attributes['className'] ?? ''), true)
+            && trim((string) $value) === '' && is_singular('course')) {
+            return esc_html__('Price on request', 'one-base-theme');
+        }
+
+        return $value;
     }
 
     /** Use the editor's manual excerpt when the service has no separate ACF summary. */

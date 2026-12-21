@@ -3,6 +3,38 @@
         max-inline-size: var(--wp--style--global--content-size);
     }
 
+    & .a2e-faqs-page__search {
+        max-inline-size: 51.25rem;
+        text-align: start;
+
+        & .wp-block-search__input {
+            text-align: start;
+        }
+    }
+
+    & .a2e-faqs-page__category {
+        & .one-faqs-faqs__item {
+            border-radius: 0;
+            border-color: color-mix(in srgb, currentColor 55%, transparent);
+        }
+
+        & .a2e-faqs-page__questions > * {
+            margin-block: 0;
+        }
+
+        & .a2e-faqs-page__topic {
+            margin-block-start: var(--wp--preset--spacing--lg);
+
+            &:not(:has(.one-faqs-faqs__item:not([hidden]))):not(.editor-styles-wrapper *) {
+                display: none;
+            }
+
+            & > .wp-block-heading {
+                margin-block: 0 1rem;
+            }
+        }
+    }
+
     & .a2e-faqs-page__search .wp-block-search__input::placeholder {
         color: var(--wp--preset--color--contrast);
         opacity: 1;

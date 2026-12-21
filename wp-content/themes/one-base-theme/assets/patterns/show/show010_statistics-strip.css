@@ -32,7 +32,7 @@
                 margin: 0;
 
                 &:not(.has-text-color) {
-                    color: var(--wp--preset--color--accent);
+                    color: var(--wp--preset--color--contrast);
                 }
 
                 & svg {
@@ -55,7 +55,7 @@
                     letter-spacing: -0.08125rem;
 
                     &:not(.has-text-color) {
-                        color: var(--wp--preset--color--accent);
+                        color: var(--wp--preset--color--contrast);
                     }
                 }
 

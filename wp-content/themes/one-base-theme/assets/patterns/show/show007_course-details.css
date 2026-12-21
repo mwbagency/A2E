@@ -102,6 +102,8 @@
 
         & .a2e-course-profile__price {
             margin-block-start: 0.75rem;
+            padding-block-end: var(--wp--preset--spacing--sm);
+            border-block-end: 1px solid currentColor;
             font-weight: 600;
             line-height: 1.125;
             letter-spacing: 0.25px;

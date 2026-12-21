@@ -72,14 +72,37 @@ final class Products
             '~^(\s*<li\b[^>]*>)\s*(<a\b[^>]*>)(.*?)</a>\s*:?\s*([^<]*)(</li>\s*)$~is',
             function (array $parts) use ($product): string {
                 [$image, $price] = $this->card_details($product);
-                $note = trim($parts[4]) !== '' ? $parts[4] : esc_html($price);
-                return $parts[1] . $parts[2] . $image . '<span class="a2e-product-note">' . $note
-                    . '</span><span class="a2e-product-name">' . $parts[3]
+                return $parts[1] . $parts[2] . $image . $this->card_pricing(trim($parts[4]), $price)
+                    . '<span class="a2e-product-name">' . $parts[3]
                     . '</span><span class="a2e-product-action">' . esc_html__('View details', 'one-base-theme')
                     . '</span></a>' . $parts[5];
             },
             $html
         ) ?? $html;
+    }
+
+    /** Keep the price pill short. Only carry over qualifiers that belong to the displayed price. */
+    private function card_pricing(string $override, string $price): string
+    {
+        $label = $override !== '' ? $override : $price;
+        if ($label === '') {
+            return '';
+        }
+
+        $terms = '';
+        if (preg_match('/^(£[0-9,]+(?:\.[0-9]+)?|price on application)(?:,? (plus VAT))?(?:[.,] (.+)|\.?)$/iu', $price, $parts)
+            && ($override === '' || strcasecmp($override, $parts[1]) === 0)) {
+            $label = $override !== '' ? $override : $parts[1];
+            if (!empty($parts[2])) {
+                $terms .= '<span>' . esc_html($parts[2]) . '</span>';
+            }
+            if (!empty($parts[3])) {
+                $terms .= '<span class="a2e-product-terms">' . esc_html($parts[3]) . '</span>';
+            }
+        }
+
+        return '<span class="a2e-product-pricing"><span class="a2e-product-note">' . esc_html($label)
+            . '</span>' . $terms . '</span>';
     }
 
     /** Reuse the product's own editable image and price on related cards. */
@@ -104,8 +127,8 @@ final class Products
                     $text = trim(wp_strip_all_tags($child['innerHTML']));
                     if (preg_match('/^Price:\s*(.+)$/i', $text, $match)) {
                         $price = $match[1];
+                        break;
                     }
-                    break;
                 }
             }
             break;

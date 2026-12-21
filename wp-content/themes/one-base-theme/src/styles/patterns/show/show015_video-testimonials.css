@@ -1,6 +1,11 @@
 .one-202x-pattern-show013_testimonials.one-202x-pattern-show015_video-testimonials {
     padding: 0;
 
+    /* Keep the empty query selectable while editing. */
+    &:not(.editor-styles-wrapper *):not(:has(.wp-block-post-template > li)) {
+        display: none;
+    }
+
     & .wp-block-post-template {
         grid-auto-columns: min(20.625rem, 100%);
         gap: 2.5rem;

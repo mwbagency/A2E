@@ -63,5 +63,16 @@ $linkedin_url = trim((string) ($values['linkedin_url'] ?? ''));
         <div class="one-202x-content-card__media">
             <?php echo $image; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
         </div>
+    <?php elseif ($title !== '') : ?>
+        <?php
+        $names = preg_split('/\s+/u', wp_strip_all_tags($title), -1, PREG_SPLIT_NO_EMPTY);
+        $initials = mb_substr($names[0] ?? '', 0, 1);
+        if (count($names) > 1) {
+            $initials .= mb_substr(end($names), 0, 1);
+        }
+        ?>
+        <div class="one-202x-content-card__media" aria-hidden="true">
+            <span class="one-202x-content-card__image one-202x-content-card__initials"><?php echo esc_html($initials); ?></span>
+        </div>
     <?php endif; ?>
 </article>

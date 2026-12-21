@@ -318,10 +318,17 @@
         gap: 0.5rem 1.375rem;
     }
 
-    & .one-202x-content-card__title a::after {
-        position: absolute;
-        inset: 0;
-        content: "";
+    & .one-202x-content-card__title a {
+        &:is(:hover, :focus-visible) {
+            color: inherit;
+            text-decoration: underline;
+        }
+
+        &::after {
+            position: absolute;
+            inset: 0;
+            content: "";
+        }
     }
 
     &:focus-within {
@@ -357,6 +364,17 @@
         & .one-202x-content-card__image {
             aspect-ratio: 1;
             border-radius: 50%;
+        }
+
+        & .one-202x-content-card__initials {
+            display: grid;
+            place-items: center;
+            color: var(--wp--preset--color--contrast);
+            background-color: var(--wp--preset--color--grey-100);
+            font-size: var(--wp--preset--font-size--h-2);
+            font-weight: 600;
+            line-height: 1;
+            text-transform: uppercase;
         }
     }
 }

@@ -1,6 +1,7 @@
 <?php
 
 use One202x\Theme\CategoryColours;
+use One202x\Theme\QueryLoops;
 
 defined('ABSPATH') || exit;
 
@@ -64,7 +65,10 @@ if (!$is_search && $post_type === 'course' && class_exists(\One202x\Courses\Cour
     $values = (new \One202x\Courses\CourseValues())->all($post_id, [], ['source' => 'content_card']);
     $detail = $detail !== '' ? $detail : (string) ($values['certification_validity'] ?? '');
     $duration = $duration !== '' ? $duration : (string) ($values['duration'] ?? '');
-    $price = $price !== '' ? $price : (string) ($values['price'] ?? '');
+    $price = $price !== '' ? $price : trim((string) ($values['price'] ?? ''));
+    if ($layout === 'programme' && $price === '') {
+        $price = __('Enquire', 'one-base-theme');
+    }
 }
 
 if (!$is_search && $post_type === 'event' && class_exists(\One202x\Events\EventValues::class)) {
@@ -77,7 +81,7 @@ if (!$is_search && $post_type === 'event' && class_exists(\One202x\Events\EventV
 }
 if ($post_type === 'service' && class_exists(\One202x\Services\ServiceValues::class)) {
     $values = (new \One202x\Services\ServiceValues())->all($post_id, [], ['source' => 'content_card']);
-    $excerpt = (string) ($values['summary'] ?? $excerpt);
+    $excerpt = trim((string) ($values['summary'] ?? '')) ?: $excerpt;
     $action = is_array($values['call_to_action'] ?? null) ? $values['call_to_action'] : [];
     $action_url = !empty($action['url']) ? $action['url'] : $url;
     $action_label = !empty($action['title']) ? $action['title'] : __('Learn more', 'one-base-theme');
@@ -105,6 +109,7 @@ if ($is_search) {
     // A result opens the matching page, even when its service has a separate CTA.
     $action_url = $url;
     $action_target = '';
+    $excerpt = QueryLoops::search_summary($post_id, $excerpt);
 }
 $show_image = $image !== '' && !in_array($layout, ['page-solid', 'course', 'search'], true);
 $show_excerpt = ($post_type === 'case_study' && $layout === 'resource')

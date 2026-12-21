@@ -9,7 +9,7 @@
  */
 
 defined('ABSPATH') || exit;
-$years = ['2013', '2014', '2015', '2016', '2017'];
+$years = ['2006', '2011', '2016', '2020', __('Now', 'one-base-theme')];
 ?>
 <!-- wp:tabs {"align":"full","className":"one-202x-pattern-show009_timeline","backgroundColor":"base","textColor":"contrast","layout":{"type":"default"}} -->
 <div class="wp-block-tabs alignfull one-202x-pattern-show009_timeline has-contrast-color has-base-background-color has-text-color has-background">

@@ -38,6 +38,7 @@ final class QueryLoops
         add_filter('query_loop_block_query_vars', [$this, 'prepare_query'], 20, 2);
         // Move our marker out of those arguments before WordPress runs the query.
         add_action('pre_get_posts', [$this, 'track_card_query']);
+        add_action('pre_get_posts', [$this, 'search_page_size']);
         // Once the posts are available, prepare their thumbnails before the cards render.
         add_action('loop_start', [$this, 'prime_card_images']);
         // Archive/search loops inherit the main query and need a separate entry point.
@@ -113,6 +114,41 @@ final class QueryLoops
         }
 
         return $context;
+    }
+
+    /** The search cards, count and pagination all inherit this query. */
+    public function search_page_size(WP_Query $query): void
+    {
+        if (!is_admin() && $query->is_main_query() && $query->is_search() && !$query->is_feed()) {
+            $query->set('posts_per_page', 4);
+        }
+    }
+
+    /** Give search cards a short description without changing the editor's excerpt. */
+    public static function search_summary(int $post_id, string $excerpt): string
+    {
+        $summary = wp_strip_all_tags($excerpt, true);
+        // Some imported courses have only a title or a lead-in such as “Do you know that:”.
+        // Read the first substantial overview paragraph without rendering queries or forms.
+        if (get_post_type($post_id) === 'course' && str_word_count($summary) < 6 && !preg_match('/[.!?]$/', $summary)) {
+            $blocks = new \WP_Block_Processor((string) get_post_field('post_content', $post_id, 'raw'));
+            while ($blocks->next_block('group')) {
+                if (($blocks->allocate_and_return_parsed_attributes()['anchor'] ?? '') !== 'overview') {
+                    continue;
+                }
+                $overview = $blocks->extract_full_block_and_advance();
+                foreach (Blocks::find($overview['innerBlocks'] ?? [], 'core/paragraph') as $paragraph) {
+                    $text = wp_strip_all_tags(strip_shortcodes($paragraph['innerHTML']), true);
+                    if (str_word_count($text) >= 6) {
+                        $summary = $text;
+                        break;
+                    }
+                }
+                break;
+            }
+        }
+
+        return wp_trim_words($summary, 24, '…');
     }
 
     /** Format only the marked total in the inherited search loop; run no extra query. */

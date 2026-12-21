@@ -127,7 +127,9 @@
         min-height: 0;
         margin: 0 0 0 var(--a2e-hero-media-offset);
 
-        /* Preserve the shape's proportions independently of the copy's height. */
+        /* Resolve the relative mask URL here, even when WordPress inlines
+           the service styles separately. A Group wraps its Featured Image. */
+        &.wp-block-group,
         & .one-202x-media-cover__media,
         & .one-202x-media-cover__overlay {
             mask-image: var(--a2e-hero-mask);
