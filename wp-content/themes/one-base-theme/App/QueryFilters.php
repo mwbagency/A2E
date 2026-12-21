@@ -113,14 +113,15 @@ final class QueryFilters
         }
         $options = [];
         if ($kind === 'taxonomy') {
-            // News tabs should only lead to published articles. Catalogue filters
-            // retain their full set of choices, including empty course ranges.
+            // Only show category tabs with published content. Keep the full set
+            // of difficulty, duration and price ranges in the catalogue sidebar.
             $classes = explode(' ', (string) ($attributes['className'] ?? ''));
-            $news_tabs = $post_type === 'post' && $key === 'category'
+            $category_tabs = in_array($post_type, ['post', 'course'], true)
+                && $key === self::taxonomy_for_post_type($post_type)
                 && in_array('is-style-a2e-category-tabs', $classes, true);
             $terms = get_terms([
                 'taxonomy' => $key,
-                'hide_empty' => $news_tabs,
+                'hide_empty' => $category_tabs,
                 'orderby' => in_array('is-style-a2e-filter-buttons', $classes, true) ? 'term_id' : 'name',
                 'order' => 'ASC',
             ]);

@@ -40,6 +40,29 @@
             min-inline-size: 0;
             margin: 0;
         }
+
+        /* Let long category labels set the metadata height for their row of news cards. */
+        @supports (grid-template-rows: subgrid) {
+            &.is-layout-grid > li:has(> .one-202x-content-card--layout-resource) {
+                display: grid;
+                grid-row: span 4;
+                grid-template-rows: subgrid;
+
+                & > .one-202x-content-card--layout-resource {
+                    display: grid;
+                    grid-row: 1 / -1;
+                    grid-template-rows: subgrid;
+                    block-size: auto;
+
+                    & .one-202x-content-card__content {
+                        display: grid;
+                        grid-row: 2 / -1;
+                        grid-template-rows: subgrid;
+                        grid-template-columns: minmax(0, 1fr);
+                    }
+                }
+            }
+        }
     }
 
     & .one-202x-content-card--layout-resource {

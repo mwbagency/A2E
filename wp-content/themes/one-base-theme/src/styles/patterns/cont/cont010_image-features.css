@@ -18,6 +18,12 @@
         padding: 0;
     }
 
+    &.has-contrast-background-color :is(p, li) a:not(.a2e-button) {
+        color: inherit;
+        text-decoration: underline;
+        text-underline-offset: 0.15em;
+    }
+
     & > .wp-block-media-text__media {
         box-sizing: border-box;
         padding-inline-end: var(--a2e-image-features-gap);
