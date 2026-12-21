@@ -46,10 +46,11 @@ final class Products
                     esc_html(get_the_title($page))
                 ) . $html;
             });
-            return;
         }
 
-        foreach (get_pages(['parent' => $page->ID, 'hierarchical' => false]) as $product) {
+        // Both the catalogue and the related products section use editable lists of links.
+        $catalogue = $listing ? $page->ID : $page->post_parent;
+        foreach (get_pages(['parent' => $catalogue, 'hierarchical' => false]) as $product) {
             $this->children[get_permalink($product)] = $product;
         }
         add_filter('render_block_core/list-item', [$this, 'product_item']);
@@ -67,24 +68,48 @@ final class Products
             return $html;
         }
 
-        // The first media/text section holds the equipment photo, unlike the contextual banner.
-        $image = get_the_post_thumbnail($product, 'medium_large', ['alt' => '']);
-        foreach ($image ? [] : parse_blocks($product->post_content) as $block) {
-            if ($block['blockName'] === 'core/media-text' && !empty($block['attrs']['mediaId'])) {
-                $image = wp_get_attachment_image($block['attrs']['mediaId'], 'medium_large', false, ['alt' => '']) ?: $image;
-                break;
-            }
-        }
-
         return preg_replace_callback(
             '~^(\s*<li\b[^>]*>)\s*(<a\b[^>]*>)(.*?)</a>\s*:?\s*([^<]*)(</li>\s*)$~is',
-            static function (array $parts) use ($image): string {
-                return $parts[1] . $parts[2] . $image . '<span class="a2e-product-note">' . $parts[4]
+            function (array $parts) use ($product): string {
+                [$image, $price] = $this->card_details($product);
+                $note = trim($parts[4]) !== '' ? $parts[4] : esc_html($price);
+                return $parts[1] . $parts[2] . $image . '<span class="a2e-product-note">' . $note
                     . '</span><span class="a2e-product-name">' . $parts[3]
                     . '</span><span class="a2e-product-action">' . esc_html__('View details', 'one-base-theme')
-                    . ' →</span></a>' . $parts[5];
+                    . '</span></a>' . $parts[5];
             },
             $html
         ) ?? $html;
+    }
+
+    /** Reuse the product's own editable image and price on related cards. */
+    private function card_details(\WP_Post $product): array
+    {
+        $image = get_the_post_thumbnail($product, 'medium_large', ['alt' => '']);
+        $price = '';
+        foreach (parse_blocks($product->post_content) as $block) {
+            if ($block['blockName'] !== 'core/media-text') {
+                continue;
+            }
+            // Older layouts place the equipment photo in the first media/text section.
+            $hero = in_array('a2e-product-hero', explode(' ', $block['attrs']['className'] ?? ''), true);
+            if (($hero || !$image) && !empty($block['attrs']['mediaId'])) {
+                $image = wp_get_attachment_image($block['attrs']['mediaId'], 'medium_large', false, ['alt' => '']) ?: $image;
+            }
+            if ($hero) {
+                foreach ($block['innerBlocks'] as $child) {
+                    if ($child['blockName'] !== 'core/paragraph') {
+                        continue;
+                    }
+                    $text = trim(wp_strip_all_tags($child['innerHTML']));
+                    if (preg_match('/^Price:\s*(.+)$/i', $text, $match)) {
+                        $price = $match[1];
+                    }
+                    break;
+                }
+            }
+            break;
+        }
+        return [$image, $price];
     }
 }

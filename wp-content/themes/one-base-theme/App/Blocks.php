@@ -65,6 +65,7 @@ final class Blocks
     {
         // Metadata registration happens on init, before WordPress renders page content.
         add_action('init', [$this, 'register']);
+        add_filter('render_block_core/post-title', [$this, 'course_hero_title'], 10, 2);
         add_filter('render_block_core/post-content', [$this, 'course_navigation'], 10, 2);
         add_filter('block_bindings_source_value', [$this, 'service_hero_summary'], 10, 4);
         add_filter('render_block_core/group', [$this, 'service_hero_links'], 10, 2);
@@ -76,6 +77,16 @@ final class Blocks
             10,
             2
         );
+    }
+
+    /** Break after a course acronym only when the title includes its expansion. */
+    public function course_hero_title(string $content, array $block): string
+    {
+        if (($block['attrs']['className'] ?? '') !== 'a2e-course-hero__title' || !is_singular('course')) {
+            return $content;
+        }
+
+        return preg_replace('~(<h1\b[^>]*>[A-Z][A-Z0-9-]+)(?= \()~', '$1<br aria-hidden="true">', $content, 1) ?? $content;
     }
 
     /** Follow the order of the actual section anchors in this course's editable content. */

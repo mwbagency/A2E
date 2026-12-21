@@ -1,4 +1,97 @@
 .one-202x-pattern-page004_service {
+    &.a2e-section-steps {
+        padding: clamp(3rem, 5vw, 4.5rem) var(--a2e-section-inset);
+        overflow-wrap: anywhere;
+
+        & > .wp-block-columns {
+            gap: clamp(2rem, 6vw, 5rem);
+            margin: 0;
+        }
+
+        & .wp-block-column {
+            min-width: 0;
+
+            & > :first-child {
+                margin-block-start: 0;
+            }
+
+            & > h2 {
+                margin-block: 0.5rem 0;
+            }
+        }
+
+        & .wp-block-image {
+            margin-block-start: var(--wp--preset--spacing--lg);
+
+            & img {
+                width: 100%;
+                height: auto;
+                border-radius: var(--wp--custom--radius--media);
+            }
+        }
+
+        & ol.wp-block-list {
+            padding-inline-start: 2rem;
+            margin-block-end: var(--wp--preset--spacing--lg);
+
+            & > li {
+                padding-inline-start: 1rem;
+                line-height: 1.4;
+            }
+
+            & > li::marker {
+                font-size: var(--wp--preset--font-size--h-5);
+                font-weight: 600;
+            }
+
+            & > li + li {
+                margin-block-start: var(--wp--preset--spacing--md);
+            }
+        }
+
+        & .wp-block-details {
+            border-radius: 0;
+            margin-block-start: 1rem;
+            color: var(--wp--preset--color--contrast);
+        }
+
+        & .wp-block-icon {
+            display: inline-flex;
+        }
+    }
+
+    &.a2e-service-principles {
+        padding: clamp(3rem, 5vw, 4.5rem) var(--a2e-section-inset) 0;
+        text-align: center;
+
+        & h2 {
+            max-width: 22ch;
+            margin: 0 auto;
+            text-wrap: balance;
+        }
+    }
+
+    /* Keep supplementary material accessible without a second banner above the listing. */
+    &.wp-block-details.a2e-supporting-content {
+        padding: 0;
+        border: 0;
+        border-radius: 0;
+        letter-spacing: inherit;
+        font-size: inherit;
+
+        & > summary {
+            margin-inline: var(--a2e-section-inset);
+            padding-block: var(--wp--preset--spacing--md);
+            padding-inline: 0;
+            border-block: 1px solid currentColor;
+            overflow-wrap: anywhere;
+        }
+
+        & > :not(summary) {
+            margin: 0;
+        }
+    }
+
     & .a2e-service-page__copy {
         display: grid;
         gap: 0.5rem;

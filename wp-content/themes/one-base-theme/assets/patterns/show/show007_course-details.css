@@ -32,13 +32,9 @@
 
     & > .wp-block-details {
         border-radius: 0;
-
-        &[open] > summary {
-            padding-block-start: 1rem;
-        }
     }
 
-    & > :is(.one-202x-course-details__heading, .wp-block-details) + .wp-block-details {
+    & > :is(.one-202x-course-details__heading, .a2e-course-profile__description, .wp-block-details) + .wp-block-details {
         margin-block-start: 0;
         border-block-start: 0;
     }
@@ -51,4 +47,79 @@
 
 :where(.wp-block-post-content, .is-root-container) > .one-202x-pattern-show007_course-details {
     padding-block: clamp(3rem, 5vw, 4.5rem);
+}
+
+/* The course editor uses native Columns for the information and enquiry panels. */
+.wp-block-columns.a2e-course-profile {
+    inline-size: calc(100% - 2 * var(--a2e-section-inset));
+    margin-block: 0;
+    overflow-wrap: anywhere;
+    color: var(--wp--preset--color--contrast);
+
+    & > .wp-block-column > * + * {
+        margin-block-start: 2rem;
+    }
+
+    & .a2e-course-profile__description {
+        padding: var(--wp--preset--spacing--md) var(--wp--preset--spacing--sm);
+        border: 1px solid currentColor;
+        border-block-start: 0;
+    }
+
+    & .a2e-course-profile__photos img {
+        inline-size: 100%;
+        block-size: auto;
+    }
+
+    & .a2e-course-profile__fact {
+        min-inline-size: 0;
+
+        & > .wp-block-icon {
+            flex: 0 0 3.125rem;
+            inline-size: 3.125rem;
+            block-size: 3.125rem;
+
+            & svg {
+                inline-size: 100%;
+                block-size: 100%;
+            }
+        }
+
+        & h3 {
+            font-weight: 700;
+            line-height: 1.4;
+            letter-spacing: 0.25px;
+        }
+
+        & p {
+            line-height: 1.25;
+            letter-spacing: 0;
+        }
+    }
+
+    & .a2e-course-profile__enquiry {
+        border-radius: 2px;
+
+        & .a2e-course-profile__price {
+            margin-block-start: 0.75rem;
+            font-weight: 600;
+            line-height: 1.125;
+            letter-spacing: 0.25px;
+
+            &:empty {
+                display: none;
+            }
+        }
+
+        & .wp-block-one-202x-icon-button {
+            inline-size: 100%;
+            margin-block-start: var(--wp--preset--spacing--md);
+        }
+
+        & .a2e-course-profile__note {
+            line-height: 1.25;
+            letter-spacing: 0;
+            text-align: center;
+        }
+    }
 }
