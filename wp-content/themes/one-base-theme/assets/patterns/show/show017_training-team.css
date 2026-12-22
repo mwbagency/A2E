@@ -28,6 +28,11 @@
 
     & .one-202x-content-card--team-member {
         border-radius: 0;
+
+        /* Let the job title use the extra few pixels inside a full-size card. */
+        & .one-202x-content-card__content {
+            max-inline-size: 21.5rem;
+        }
     }
 
     @media (width <= 64rem) {

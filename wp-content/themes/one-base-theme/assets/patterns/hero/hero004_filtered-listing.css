@@ -110,6 +110,13 @@
         & .wp-block-post-template:has(:is(.one-202x-content-card--team-member, .one-202x-content-card--event, .one-202x-content-card--service)) {
             gap: var(--wp--preset--spacing--md);
         }
+
+        /* These cards share the three-column layouts used on service and team pages. */
+        @media (width > 64rem) {
+            & .wp-block-post-template:has(:is(.one-202x-content-card--layout-programme, .one-202x-content-card--team-member, .one-202x-content-card--service)) {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+            }
+        }
     }
 
     @media (width > 56rem) {

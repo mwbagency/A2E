@@ -66,7 +66,7 @@
         display: flex;
         min-width: 0;
         margin: 0;
-        padding-block: 6rem 4.5rem;
+        padding-block: min(6.6667vw, 6rem) min(5vw, 4.5rem);
         flex-direction: column;
         justify-content: space-between;
         gap: var(--wp--preset--spacing--md);
@@ -74,7 +74,8 @@
 
     & .a2e-hero003__title {
         margin: 0 0 -1px;
-        padding-inline-end: 3.75rem;
+        padding-inline-end: min(4.1667vw, 3.75rem);
+        text-wrap: pretty;
         font-weight: 600;
         line-height: 0.933333;
         letter-spacing: -1.3px;
@@ -96,11 +97,17 @@
     }
 
     & .a2e-hero003__statistics {
-        gap: 1.5rem 2rem;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 5.5rem), 1fr));
+        gap: 1rem clamp(0.5rem, 2vw, 2rem);
+        max-inline-size: 32rem;
+        align-items: start;
         margin-block-start: 1.5rem;
     }
 
     & .a2e-hero003__statistic {
+        min-inline-size: 0;
+
         & p {
             margin: 0;
             line-height: 1.25;
@@ -187,7 +194,7 @@
         }
     }
 
-    @media (37.5rem < width <= 68.75rem) {
+    @media (37.5rem < width < 80rem) {
         --a2e-hero-tablet-shift: clamp(6rem, 18vw, 12rem);
 
         overflow: clip;
@@ -199,6 +206,7 @@
 
         & > .a2e-hero003__content {
             isolation: isolate;
+            justify-content: center;
             padding-block: 3rem;
 
             /* Keep the copy on a solid surface, then fade into the image. */

@@ -128,4 +128,23 @@ $hidden_fields = static function (string $name, mixed $value) use (&$hidden_fiel
             }
         } ?>
     </form>
+    <?php if ($enhanced && isset($parent['selected_filter_count'])) : ?>
+        <button type="button" class="a2e-programmes-grid__toggle" hidden
+            data-wp-interactive="one-202x/query-filters"
+            <?php echo wp_interactivity_data_wp_context(['filterIds' => null, 'expanded' => false]); ?>
+            data-wp-init="callbacks.connectFilters"
+            data-wp-bind--hidden="!context.filterIds"
+            data-wp-bind--aria-controls="context.filterIds"
+            data-wp-bind--aria-expanded="context.expanded"
+            data-wp-on--click="actions.toggleFilters">
+            <?php
+            if ($parent['selected_filter_count']) {
+                /* translators: %s: number of selected course filter options. */
+                printf(esc_html__('Filters (%s)', 'one-base-theme'), esc_html(number_format_i18n($parent['selected_filter_count'])));
+            } else {
+                esc_html_e('Filters', 'one-base-theme');
+            }
+            ?>
+        </button>
+    <?php endif; ?>
 <?php endif; ?>

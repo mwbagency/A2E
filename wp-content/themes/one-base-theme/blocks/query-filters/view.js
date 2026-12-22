@@ -1,9 +1,17 @@
-import { getElement, store, withSyncEvent } from '@wordpress/interactivity';
+import { getContext, getElement, store, withSyncEvent } from '@wordpress/interactivity';
 
 let latestNavigation = 0;
 
 store('one-202x/query-filters', {
     callbacks: {
+        connectFilters() {
+            // Use the actual filter IDs, including any anchors supplied in the editor.
+            const sidebar = getElement().ref.closest('.a2e-programmes-grid__sidebar');
+            if (!sidebar) return;
+
+            const groups = sidebar.querySelectorAll(':scope > .is-style-a2e-filter-buttons[id]');
+            getContext().filterIds = Array.from(groups, (group) => group.id).join(' ');
+        },
         revealTab() {
             const { ref } = getElement();
 
@@ -24,6 +32,10 @@ store('one-202x/query-filters', {
         },
     },
     actions: {
+        toggleFilters() {
+            const context = getContext();
+            context.expanded = !context.expanded;
+        },
         navigate: withSyncEvent(function* (event) {
             const { ref } = getElement();
 

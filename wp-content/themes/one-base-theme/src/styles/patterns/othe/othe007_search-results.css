@@ -81,7 +81,7 @@
 
     & .a2e-search-results__layout {
         display: grid;
-        grid-template-columns: minmax(0, 1fr) minmax(18rem, 26rem);
+        grid-template-columns: minmax(0, 856fr) minmax(18rem, 416fr);
         align-items: start;
         gap: 1.5rem;
 

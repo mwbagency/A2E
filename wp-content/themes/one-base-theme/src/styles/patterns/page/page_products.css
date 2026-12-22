@@ -116,15 +116,37 @@
     }
 
     & .a2e-product-sections {
-        gap: 0.25rem;
+        flex-wrap: nowrap;
+        gap: 0.5rem;
         margin: 0;
         padding-inline: var(--a2e-section-inset);
         padding-bottom: var(--wp--preset--spacing--md);
+        overflow-x: auto;
+        overscroll-behavior-inline: contain;
+        scroll-padding-inline: var(--a2e-section-inset);
+        scrollbar-width: thin;
 
         & .a2e-button {
-            padding: 0.8125rem 1.375rem;
+            flex-shrink: 0;
+            padding: calc(0.75rem - 1px) calc(1.5rem - 1px);
             font-size: var(--wp--preset--font-size--body);
             font-weight: 400;
+            line-height: 1.4;
+            letter-spacing: 0.5px;
+
+            &:focus-visible {
+                outline: 2px solid currentColor;
+                outline-offset: -3px;
+                box-shadow: none;
+            }
+
+            @media (--mobile) {
+                max-inline-size: calc(100% - 2.5rem);
+            }
+        }
+
+        & .is-style-outline {
+            padding-inline: 0.625rem;
         }
 
         & .is-style-outline:not(:hover, :focus-visible) {
@@ -146,6 +168,12 @@
     }
 }
 
+/* Match the breadcrumb and enquiry gutters without adding to the editor's root padding. */
+.a2e-product > :is(.a2e-product-hero, .a2e-product-details, .a2e-product-related) {
+    inline-size: min(100%, 100cqi - 2 * var(--a2e-section-inset));
+    overflow-wrap: anywhere;
+}
+
 .wp-block-media-text.a2e-product-hero {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 2rem;
@@ -153,7 +181,6 @@
     font-size: var(--wp--preset--font-size--small);
     line-height: 1.25;
     letter-spacing: 0;
-    overflow-wrap: anywhere;
 
     @media (max-width: 48rem) {
         &.is-stacked-on-mobile {
@@ -166,17 +193,17 @@
         }
     }
 
-    & > .wp-block-media-text__media {
+    &.is-vertically-aligned-center > .wp-block-media-text__media {
         align-self: start;
+    }
 
-        & img {
-            display: block;
-            inline-size: 100%;
-            block-size: auto;
-            max-block-size: 27.5rem;
-            aspect-ratio: 632 / 440;
-            object-fit: contain;
-        }
+    & > .wp-block-media-text__media img {
+        display: block;
+        inline-size: 100%;
+        block-size: auto;
+        max-block-size: 27.5rem;
+        aspect-ratio: 632 / 440;
+        object-fit: contain;
     }
 
     & > .wp-block-media-text__content {
@@ -184,6 +211,10 @@
 
         & > * {
             margin-block: 0 var(--wp--preset--spacing--sm);
+        }
+
+        & > :last-child {
+            margin-block-end: 0;
         }
 
         & > h1 {
@@ -214,8 +245,11 @@
         }
 
         & > h2 {
+            /* The saved heading has Gutenberg's important body-size utility. */
+            font-size: var(--wp--preset--font-size--small) !important;
+            font-weight: 700;
             line-height: 1.25;
-            letter-spacing: 0;
+            letter-spacing: 0.25px;
         }
 
         & > ul {
@@ -246,7 +280,8 @@
 
     & > h2 {
         margin-bottom: 0.75rem;
-        line-height: 1.25;
+        font-size: var(--wp--preset--font-size--h-6) !important;
+        line-height: 1.4;
         letter-spacing: 0;
     }
 
@@ -255,12 +290,31 @@
         border-radius: 0;
 
         & + .wp-block-details {
-            margin-top: 0.5rem;
+            margin-block-start: 0.75rem;
+            /* Course details share an edge. Product panels are separate boxes. */
+            border-block-start: 1px solid currentColor;
         }
 
         & > summary {
-            font-size: var(--wp--preset--font-size--button);
-            font-weight: 600;
+            padding: 1rem 1.25rem;
+            gap: 1rem;
+            font-size: var(--wp--preset--font-size--small);
+            font-weight: 700;
+            line-height: 1.25;
+            letter-spacing: 0.25px;
+        }
+
+        & > .wp-block-columns {
+            margin-inline: 1.25rem;
+            gap: 2rem;
+        }
+
+        & .wp-block-column > :first-child {
+            margin-block-start: 0;
+        }
+
+        & .wp-block-list {
+            padding-inline-start: 1.25rem;
         }
 
         & h3 {

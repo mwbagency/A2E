@@ -70,12 +70,14 @@
         min-inline-size: 0;
         max-inline-size: 100%;
 
-        &:first-child {
-            min-inline-size: 11.6875rem;
-        }
+        @media (width > 37.5rem) {
+            &:first-child {
+                min-inline-size: 11.6875rem;
+            }
 
-        &:nth-child(2) {
-            min-inline-size: 5.25rem;
+            &:nth-child(2) {
+                min-inline-size: 5.25rem;
+            }
         }
 
         &:not(:has(.a2e-course-hero__value:not(:empty))) {
@@ -103,8 +105,8 @@
         padding-block: 3rem;
         padding-inline: var(--a2e-section-inset);
 
-        & .a2e-course-hero__fact:first-child {
-            min-inline-size: 0;
+        & .wp-block-cover__inner-container > .a2e-course-hero__facts {
+            gap: 1rem 1.5rem;
         }
     }
 

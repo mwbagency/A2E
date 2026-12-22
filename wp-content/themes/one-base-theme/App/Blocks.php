@@ -67,6 +67,7 @@ final class Blocks
         add_action('init', [$this, 'register']);
         add_filter('render_block_core/post-title', [$this, 'course_hero_title'], 10, 2);
         add_filter('render_block_core/post-content', [$this, 'course_navigation'], 10, 2);
+        add_filter('render_block_core/group', [$this, 'course_panel_labels'], 10, 2);
         add_filter('block_bindings_source_value', [$this, 'course_enquiry_price'], 10, 4);
         add_filter('block_bindings_source_value', [$this, 'service_hero_summary'], 10, 4);
         add_filter('render_block_core/group', [$this, 'service_hero_links'], 10, 2);
@@ -101,6 +102,28 @@ final class Blocks
         }
 
         return preg_replace('~(<h1\b[^>]*>[A-Z][A-Z0-9-]+)(?= \()~', '$1<br aria-hidden="true">', $content, 1) ?? $content;
+    }
+
+    /** Earlier course panels repeated the hero category above every answer. Keep distinct editorial labels. */
+    public function course_panel_labels(string $content, array $block): string
+    {
+        if (($block['attrs']['className'] ?? '') !== 'one-202x-pattern-show007_course-details'
+            || !is_singular('course') || !str_contains($content, 'is-style-eyebrow')) {
+            return $content;
+        }
+
+        $terms = get_the_terms(get_queried_object_id(), 'course_category');
+        if (!is_array($terms)) {
+            return $content;
+        }
+
+        $names = array_map('wp_specialchars_decode', wp_list_pluck($terms, 'name'));
+        return preg_replace_callback(
+            '~<p class="is-style-eyebrow(?: [^"]*)?">([^<]+)</p>~',
+            static fn (array $label): string => in_array(wp_specialchars_decode(trim($label[1])), $names, true)
+                ? '' : $label[0],
+            $content
+        ) ?? $content;
     }
 
     /** Follow the order of the actual section anchors in this course's editable content. */

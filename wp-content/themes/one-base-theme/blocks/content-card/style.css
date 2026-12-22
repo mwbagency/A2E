@@ -13,6 +13,7 @@
     border-radius: var(--wp--custom--radius--card);
     color: var(--wp--preset--color--contrast);
     background: transparent;
+    overflow-wrap: anywhere;
 
     & :where(p, h2, h3, h4, h5, h6, ul) {
         margin: 0;
@@ -257,6 +258,7 @@
 
 .one-202x-content-card--layout-programme {
     position: relative;
+    container-type: inline-size;
     isolation: isolate;
     overflow: hidden;
     min-block-size: 29.4375rem;
@@ -269,7 +271,7 @@
         position: absolute;
         z-index: -1;
         inset: 0;
-        background: linear-gradient(180deg, rgb(2 73 89 / 28%), rgb(2 73 89 / 4%) 58%, rgb(2 73 89 / 32%));
+        background: linear-gradient(180deg, rgb(2 73 89 / 65%) 20%, rgb(2 73 89 / 12%) 58%, rgb(2 73 89 / 72%));
         content: "";
     }
 
@@ -295,6 +297,8 @@
 
     & .one-202x-content-card__tag:not(.one-202x-content-card__price) {
         background: var(--a2e-category-colour, var(--wp--preset--color--green));
+        text-align: center;
+        text-wrap: balance;
     }
 
     & .one-202x-content-card__programme-details {
@@ -310,6 +314,10 @@
         color: var(--wp--preset--color--base);
         font-size: var(--wp--preset--font-size--button);
         line-height: 1.111111;
+
+        @container (inline-size < 22rem) {
+            padding-inline: 1rem;
+        }
     }
 
     &:has(.one-202x-content-card__title a:is(:hover, :focus-visible)) {
@@ -327,6 +335,7 @@
 
     & .one-202x-content-card__programme-facts {
         display: flex;
+        flex: 1 1 8rem;
         flex-wrap: wrap;
         gap: 0.5rem 1.375rem;
     }

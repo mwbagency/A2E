@@ -212,6 +212,11 @@ final class QueryFilters
                     $config['requested'] = wp_is_serving_rest_request() ? [] : self::requested_values($config['parameter']);
                 }
                 $configuration['filters'][$config['source']] = $config;
+                if ($post_type === 'course' && in_array('is-style-a2e-filter-buttons', explode(' ', (string) ($filter['attrs']['className'] ?? '')), true)) {
+                    // Exclude the always-visible category tabs from the collapsed filter count.
+                    $configuration['selected_filter_count'] = ($configuration['selected_filter_count'] ?? 0)
+                        + count(array_intersect_key($config['options'], array_flip($config['requested'])));
+                }
             }
         }
         // The catalogue's sort and search controls share the loop's URL prefix.

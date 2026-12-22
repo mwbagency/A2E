@@ -18,6 +18,7 @@
             border-color: color-mix(in srgb, currentColor 55%, transparent);
         }
 
+        & > .a2e-faqs-page__questions,
         & .a2e-faqs-page__questions > * {
             margin-block: 0;
         }

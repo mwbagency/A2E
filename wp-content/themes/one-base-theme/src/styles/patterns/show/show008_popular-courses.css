@@ -67,17 +67,19 @@
         }
     }
 
-    @media (--mobile) {
-        & .a2e-popular-courses__intro,
-        & .wp-block-post-template {
+    @media (max-width: 48rem) {
+        & .a2e-popular-courses__intro {
             grid-template-columns: minmax(0, 1fr);
         }
 
         & .a2e-popular-courses__description {
             gap: 1.5rem;
         }
+    }
 
+    @media (--mobile) {
         & .wp-block-post-template {
+            grid-template-columns: minmax(0, 1fr);
             margin-block-start: 2rem;
         }
     }

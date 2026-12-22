@@ -33,6 +33,23 @@ html {
     }
 }
 
+/* The narrow side of these splits is only 35% of the viewport. Keep the
+ * design's 60px headings at full width and scale with the column below it. */
+@media (width > 64rem) {
+    :where(
+        .a2e-hero003__content,
+        .a2e-image-features__heading,
+        .a2e-section-steps,
+        .a2e-content-feed__intro,
+        .a2e-training-team__intro,
+        .a2e-popular-courses__intro,
+        .one-202x-pattern-form005_training-enquiry,
+        .one-202x-pattern-show012_faqs-actions
+    ) .has-h-2-font-size {
+        --wp--preset--font-size--h-2: clamp(2.25rem, 4.1667vw, 3.75rem);
+    }
+}
+
 /* The existing Team page uses a standalone Query Loop for this section. */
 .wp-block-query.one-202x-pattern-othe004_team-grid {
     padding-block: 4.5rem;

@@ -6,6 +6,16 @@
         & > .wp-block-columns {
             gap: clamp(2rem, 9.7222vw, 8.75rem);
             margin: 0;
+
+            /* Long service lists can run to several screens. Keep the heading
+             * beside its steps while leaving the stacked layout in normal flow. */
+            @media (width > 64rem) and (min-height: 38rem) {
+                .wp-site-blocks &:has(.a2e-training-step) > .wp-block-column:first-child {
+                    position: sticky;
+                    inset-block-start: calc(2.5rem + var(--wp-admin--admin-bar--height, 0px));
+                    align-self: flex-start;
+                }
+            }
         }
 
         & .wp-block-column {
@@ -40,34 +50,46 @@
             margin-block: var(--wp--preset--spacing--lg) 0;
             counter-increment: training-step;
 
-            &::before {
-                position: absolute;
-                inset-inline-start: 0;
-                content: counter(training-step) ".";
+            & > .wp-block-heading {
+                margin-block: 0;
+
+                &::before {
+                    position: absolute;
+                    inset-inline-start: 0;
+                    content: counter(training-step) ".";
+                }
             }
 
-            &::before,
-            & > .wp-block-heading {
-                font-size: var(--wp--preset--font-size--h-4);
-                font-weight: 400;
-                line-height: 1.125;
+            & > .wp-block-heading + p {
+                margin-block-start: clamp(1.5rem, 3vw, 2.5rem);
             }
 
-            & > .wp-block-heading {
-                margin-block: 0 var(--wp--preset--spacing--md);
+            /* Some saved steps start with an eyebrow from a centred intro. */
+            & > .is-style-eyebrow + .wp-block-heading {
+                margin-block-start: 0.5rem;
             }
 
             & > p {
                 margin-block: 0;
+                text-align: start;
             }
         }
 
+        & .a2e-training-step > .wp-block-heading,
+        & .wp-block-column > ol.wp-block-list > li > strong:first-child,
+        & .wp-block-column > ol.wp-block-list > li:has(> strong:first-child)::marker {
+            font-size: var(--wp--preset--font-size--h-3);
+            font-weight: 400;
+            line-height: 1.047619;
+            letter-spacing: 0;
+        }
+
         & .wp-block-column > ol.wp-block-list {
-            padding-inline-start: clamp(2.25rem, 5vw, 4.5rem);
+            padding-inline-start: clamp(2.75rem, 5vw, 4.5rem);
+            margin-block-start: 0;
             margin-block-end: var(--wp--preset--spacing--lg);
 
             & > li {
-                padding-inline-start: 1rem;
                 line-height: 1.4;
             }
 
@@ -78,10 +100,7 @@
 
             & > li > strong:first-child {
                 display: block;
-                font-size: var(--wp--preset--font-size--h-4);
-                font-weight: 400;
-                line-height: 1.125;
-                margin-block-end: 1rem;
+                margin-block-end: clamp(1.5rem, 3vw, 2.5rem);
             }
 
             & > li + li {
@@ -133,6 +152,20 @@
             margin: 0 auto;
             text-wrap: balance;
         }
+
+        & + .a2e-columns--icons > .wp-block-columns {
+            counter-reset: principle;
+
+            & > .wp-block-column > .wp-block-heading {
+                display: flex;
+                gap: 0.5rem;
+                counter-increment: principle;
+
+                &::before {
+                    content: counter(principle) ".";
+                }
+            }
+        }
     }
 
     /* Keep supplementary material accessible without a second banner above the listing. */
@@ -153,6 +186,11 @@
 
         & > :not(summary) {
             margin: 0;
+        }
+
+        & > .wp-block-paragraph {
+            margin: var(--wp--preset--spacing--md) var(--a2e-section-inset) 0;
+            overflow-wrap: anywhere;
         }
     }
 

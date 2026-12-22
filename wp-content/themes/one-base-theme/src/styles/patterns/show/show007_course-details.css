@@ -33,6 +33,10 @@
     & > .wp-block-details {
         border-radius: 0;
 
+        & > summary {
+            gap: clamp(1rem, 3.5vw, 3.125rem);
+        }
+
         & > .wp-block-list {
             padding-inline-start: var(--wp--preset--spacing--md);
         }
@@ -71,6 +75,10 @@
         padding: var(--wp--preset--spacing--md) var(--wp--preset--spacing--sm);
         border: 1px solid currentColor;
         border-block-start: 0;
+
+        & > p + p {
+            margin-block-start: 0.5rem;
+        }
 
         & a:not(.a2e-button) {
             color: inherit;
@@ -166,5 +174,14 @@
 
     & > .one-faqs-faqs__answer {
         padding-block-end: var(--wp--preset--spacing--md);
+    }
+}
+
+.a2e-course-sections .a2e-course-options {
+    display: grid;
+    gap: 0.5rem;
+
+    & > p {
+        margin: 0;
     }
 }

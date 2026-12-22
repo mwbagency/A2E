@@ -31,13 +31,6 @@
             letter-spacing: 0.25px;
         }
 
-        & > h2:first-child {
-            font-size: var(--wp--preset--font-size--h-3);
-            font-weight: 400;
-            line-height: 1.047619;
-            letter-spacing: 0;
-        }
-
         & > :first-child {
             margin-block-start: 0;
         }
@@ -45,6 +38,15 @@
         & > :last-child {
             margin-block-end: 0;
         }
+    }
+
+    & .a2e-simple-page__content > h2:first-child,
+    & + .one-202x-pattern-page009_simple .a2e-simple-page__content > p:first-child {
+        margin-block-end: 2rem;
+        font-size: var(--wp--preset--font-size--h-3);
+        font-weight: 400;
+        line-height: 1.047619;
+        letter-spacing: 0;
     }
 
     @media (width <= 37.5rem) {

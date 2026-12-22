@@ -69,7 +69,7 @@ final class Products
         }
 
         return preg_replace_callback(
-            '~^(\s*<li\b[^>]*>)\s*(<a\b[^>]*>)(.*?)</a>\s*:?\s*([^<]*)(</li>\s*)$~is',
+            '~^(\s*<li\b[^>]*>)\s*(<a\b[^>]*>)(.*?)</a>\s*[:,]?\s*([^<]*)(</li>\s*)$~is',
             function (array $parts) use ($product): string {
                 [$image, $price] = $this->card_details($product);
                 return $parts[1] . $parts[2] . $image . $this->card_pricing(trim($parts[4]), $price)
@@ -90,9 +90,14 @@ final class Products
         }
 
         $terms = '';
-        if (preg_match('/^(£[0-9,]+(?:\.[0-9]+)?|price on application)(?:,? (plus VAT))?(?:[.,] (.+)|\.?)$/iu', $price, $parts)
-            && ($override === '' || strcasecmp($override, $parts[1]) === 0)) {
-            $label = $override !== '' ? $override : $parts[1];
+        $pattern = '/^(£[0-9]+(?:,[0-9]{3})*(?:\.[0-9]+)?|price on application)(?:,? (plus VAT))?(?:[.,] (.+)|\.?)$/iu';
+        if (preg_match($pattern, $label, $parts)) {
+            $label = $parts[1];
+            // Only a bare, matching price can inherit the linked page's qualifiers.
+            if ($override === $label && preg_match($pattern, $price, $source)
+                && strcasecmp($label, $source[1]) === 0) {
+                $parts = $source;
+            }
             if (!empty($parts[2])) {
                 $terms .= '<span>' . esc_html($parts[2]) . '</span>';
             }

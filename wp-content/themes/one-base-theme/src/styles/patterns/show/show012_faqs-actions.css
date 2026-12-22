@@ -32,11 +32,16 @@
     & .one-faqs-faqs__item {
         margin: 0;
         border: 1px solid currentColor;
+        border-radius: 0;
         box-shadow: none;
+
+        & > summary {
+            gap: clamp(1rem, 3.5vw, 3.125rem);
+        }
     }
 
     & .one-faqs-faqs__answer {
-        padding-inline-end: 2.25rem;
+        padding-inline-end: clamp(1rem, 2.5vw, 2.25rem);
     }
 
     @media (--tablet-down) {
