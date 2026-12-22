@@ -3,6 +3,26 @@ import { getElement, store, withSyncEvent } from '@wordpress/interactivity';
 let latestNavigation = 0;
 
 store('one-202x/query-filters', {
+    callbacks: {
+        revealTab() {
+            const { ref } = getElement();
+
+            // Deep links and history navigation can activate a tab outside the
+            // visible row. Move only the row, and only by the clipped distance.
+            document.fonts.ready.then(() => {
+                if (!ref.isConnected) return;
+
+                const row = ref.closest('.one-202x-query-filters__options');
+                const bounds = row.getBoundingClientRect();
+                const tab = ref.getBoundingClientRect();
+                if (tab.left < bounds.left) {
+                    row.scrollLeft += tab.left - bounds.left;
+                } else if (tab.right > bounds.right) {
+                    row.scrollLeft += tab.right - bounds.right;
+                }
+            });
+        },
+    },
     actions: {
         navigate: withSyncEvent(function* (event) {
             const { ref } = getElement();

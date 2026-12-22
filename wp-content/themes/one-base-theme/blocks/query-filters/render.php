@@ -27,8 +27,11 @@ $is_tabs = in_array('is-style-a2e-category-tabs', $classes, true);
 $all_label = trim((string) ($attributes['allLabel'] ?? '')) ?: __('All', 'one-base-theme');
 $is_buttons = in_array('is-style-a2e-filter-buttons', $classes, true);
 $wrapper = ['id' => $filter_id, 'class' => 'one-202x-query-filters is-' . (($attributes['orientation'] ?? '') === 'vertical' ? 'vertical' : 'horizontal')];
-if (!$is_preview && !empty($block->context['enhancedPagination'])) {
+$enhanced = !$is_preview && !empty($block->context['enhancedPagination']);
+if ($enhanced || ($is_tabs && !$is_preview)) {
     $wrapper['data-wp-interactive'] = 'one-202x/query-filters';
+}
+if ($enhanced) {
     $wrapper['data-wp-on--click'] = 'actions.navigate';
     $wrapper['data-wp-on--submit'] = 'actions.navigate';
     if ($source === 'sort') {
@@ -41,19 +44,24 @@ $clear_url = $is_preview ? '' : remove_query_arg([$parameter, $page_parameter]);
 $clear_url .= '#' . rawurlencode($filter_id);
 $action = ($is_preview ? '' : remove_query_arg(array_keys($request_values))) . '#' . rawurlencode($filter_id);
 
-if ($is_tabs || $is_buttons) : ?>
+if ($is_tabs || $is_buttons) :
+    $current_attributes = 'aria-current="true"';
+    if ($is_tabs && !$is_preview) {
+        $current_attributes .= ' data-wp-init="callbacks.revealTab"';
+    }
+    ?>
     <nav <?php echo $wrapper_attributes; ?> aria-label="<?php echo esc_attr($heading); ?>">
         <?php if ($is_buttons) : ?><p class="one-202x-query-filters__heading"><?php echo esc_html($heading); ?></p><?php endif; ?>
         <ul class="one-202x-query-filters__options">
             <?php if ($is_tabs) : ?>
-                <li><a data-filter-value="" href="<?php echo esc_url($clear_url); ?>" <?php if ($selected === []) : ?>aria-current="true"<?php endif; ?>><?php echo esc_html($all_label); ?></a></li>
+                <li><a data-filter-value="" href="<?php echo esc_url($clear_url); ?>" <?php echo $selected === [] ? $current_attributes : ''; ?>><?php echo esc_html($all_label); ?></a></li>
             <?php endif; ?>
             <?php foreach ($options as $slug => $option) :
                 $active = in_array((string) $slug, $selected, true);
                 $next = $is_tabs ? [(string) $slug] : ($active ? array_diff($selected, [(string) $slug]) : [...$selected, (string) $slug]);
                 $url = $next === [] ? $clear_url : add_query_arg($parameter, implode(',', $next), $clear_url);
                 ?>
-                <li><a<?php echo CategoryColours::attributes($option['colourStyle'] ?? ''); ?> data-filter-value="<?php echo esc_attr($slug); ?>" href="<?php echo esc_url($url); ?>" <?php if ($active) : ?>aria-current="true"<?php endif; ?>><?php echo esc_html($option['label']); ?></a></li>
+                <li><a<?php echo CategoryColours::attributes($option['colourStyle'] ?? ''); ?> data-filter-value="<?php echo esc_attr($slug); ?>" href="<?php echo esc_url($url); ?>" <?php echo $active ? $current_attributes : ''; ?>><?php echo esc_html($option['label']); ?></a></li>
             <?php endforeach; ?>
         </ul>
         <?php if ($options === []) : ?><p class="one-202x-query-filters__empty"><?php esc_html_e('No options available yet.', 'one-base-theme'); ?></p><?php endif; ?>
@@ -111,7 +119,7 @@ $hidden_fields = static function (string $name, mixed $value) use (&$hidden_fiel
     $search_action = remove_query_arg(array_keys($request_values)) . '#' . rawurlencode($search_id);
     ?>
     <form id="<?php echo esc_attr($search_id); ?>" role="search" class="a2e-programmes-grid__search" method="get" action="<?php echo esc_url($search_action); ?>"
-        <?php if (!empty($block->context['enhancedPagination'])) : ?>data-wp-interactive="one-202x/query-filters" data-wp-on--submit="actions.navigate"<?php endif; ?>>
+        <?php if ($enhanced) : ?>data-wp-interactive="one-202x/query-filters" data-wp-on--submit="actions.navigate"<?php endif; ?>>
         <input type="search" name="<?php echo esc_attr($search['parameter']); ?>" value="<?php echo esc_attr($search['term']); ?>" aria-label="<?php esc_attr_e('Search courses', 'one-base-theme'); ?>" placeholder="<?php esc_attr_e('Search', 'one-base-theme'); ?>">
         <button type="submit" aria-label="<?php esc_attr_e('Search courses', 'one-base-theme'); ?>"></button>
         <?php foreach ($request_values as $name => $value) {

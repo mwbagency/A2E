@@ -43,19 +43,44 @@ final class CategoryColours
         $palette ??= array_column((array) wp_get_global_settings(['color', 'palette', 'theme']), 'color', 'slug');
         $dark = sanitize_hex_color($palette['contrast'] ?? '') ?: '#000000';
         if (!$colour) {
-            // Preserve the original course palette as defaults for existing categories.
-            $preset = $term->taxonomy === 'course_category' ? match ($term->slug) {
-                'safety-safeguarding', 'safety-and-safeguarding' => 'yellow',
-                'first-aid', 'first-aid-emergency-care', 'first-aid-and-emergency-care' => 'accent',
-                default => 'green',
-            } : 'contrast';
-            $colour = sanitize_hex_color($palette[$preset] ?? '') ?: $dark;
+            $preset = self::default_colour($term);
+            $colour = sanitize_hex_color($palette[$preset] ?? $preset) ?: $dark;
         }
         $lightness = self::luminance($colour);
         $dark_lightness = self::luminance($dark);
         $contrast = (max($lightness, $dark_lightness) + 0.05) / (min($lightness, $dark_lightness) + 0.05);
         $ink = $contrast >= 4.5 ? $dark : (1.05 / ($lightness + 0.05) >= 4.5 ? '#ffffff' : '#000000');
         return "--a2e-category-colour:$colour;--a2e-category-ink:$ink";
+    }
+
+    /** Defaults follow the term, independent of the selected filters or result order. */
+    private static function default_colour(WP_Term $term): string
+    {
+        // Keep each range in one colour family. Editors can override individual terms.
+        $ranges = [
+            'course_difficulty' => ['basic' => '#8FDBCC', 'intermediate' => '#10AB96', 'advanced' => '#006855'],
+            'course_validation' => ['na' => '#C8D3DC', '1-to-2' => '#FFE2A8', '2-to-4' => '#F8A545', '4-plus' => '#A34B08'],
+            'course_duration' => ['0-8' => '#B7E8FA', '8-16' => '#68C9ED', '16-24' => '#238ABA', '24-plus' => '#155381'],
+            'course_price' => ['50-100' => '#E3D6FB', '100-150' => '#BEA1F2', '150-200' => '#8965BF', '200-plus' => '#563784'],
+        ];
+        if (isset($ranges[$term->taxonomy][$term->slug])) {
+            return $ranges[$term->taxonomy][$term->slug];
+        }
+
+        return match ($term->slug) {
+            'life-support', 'instructor-training', 'clinical-updates', 'learners', 'resuscitation-officers' => 'green',
+            'safety-safeguarding', 'safety-and-safeguarding', 'resuscitation-training', 'contract-awards', 'leadership-team' => 'yellow',
+            'first-aid', 'first-aid-emergency-care', 'first-aid-and-emergency-care',
+            'deteriorating-patient-training', 'service-developments', 'organisations' => 'accent',
+            'associated-training-programmes' => '#81D742',
+            'governance-consulting', 'organisational-milestones' => '#73D5F4',
+            'online-training-programmes' => '#C6ADF5',
+            'oliver-mcgowan-mandatory-training' => '#FF9A67',
+            'level-2-basic-life-support' => '#A4E7D7',
+            'level-3-intermediate-life-support' => '#347BA8',
+            'level-4-advanced-life-support' => '#7643A0',
+            default => ['#F8ACC3', '#5DCAC6', '#FFAB73', '#B9C6F6', '#E4DF80'][$term->term_id % 5],
+        };
     }
 
     private static function luminance(string $hex): float

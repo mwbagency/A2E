@@ -12,6 +12,7 @@ final class CategoryColourFields extends FieldGroup
     public const META_KEY = 'a2e_category_colour';
     public const TAXONOMIES = [
         'category', 'course_category', 'event_category', 'service_category', 'case_study_category',
+        'course_difficulty', 'course_validation', 'course_duration', 'course_price',
         'faq_category', 'team_member_category', 'testimonial_category', 'product_cat',
     ];
 

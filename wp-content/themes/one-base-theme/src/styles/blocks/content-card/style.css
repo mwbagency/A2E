@@ -312,6 +312,19 @@
         line-height: 1.111111;
     }
 
+    &:has(.one-202x-content-card__title a:is(:hover, :focus-visible)) {
+        /* A course may have no published price. Give the entire link feedback. */
+        &::before {
+            background-color: rgb(2 73 89 / 25%);
+        }
+
+        & .one-202x-content-card__price {
+            border-color: transparent;
+            background: var(--wp--preset--color--accent);
+            opacity: var(--wp--custom--button--hover-opacity);
+        }
+    }
+
     & .one-202x-content-card__programme-facts {
         display: flex;
         flex-wrap: wrap;
@@ -326,6 +339,8 @@
 
         &::after {
             position: absolute;
+            /* Keep the card link above the translucent price on hover. */
+            z-index: 1;
             inset: 0;
             content: "";
         }
