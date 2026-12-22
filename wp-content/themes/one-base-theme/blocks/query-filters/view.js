@@ -147,6 +147,13 @@ store('one-202x/query-filters', {
                     return;
                 }
 
+                // A sticky category bar can still be visible several batches down.
+                // Reveal the first result only when it would be above that bar.
+                if (filters.matches('.a2e-filtered-listing__filters') && filters.nextElementSibling) {
+                    const offset = filters.nextElementSibling.getBoundingClientRect().top - filters.offsetHeight;
+                    if (offset < -1) window.scrollBy({ top: offset, behavior: 'instant' });
+                }
+
                 const focusTarget = isForm
                     ? (document.getElementById(controlId) || filters.querySelector('button[type="submit"]'))
                     : Array.from(filters.querySelectorAll('a[href]'))

@@ -119,12 +119,21 @@ final class QueryFilters
             $category_tabs = in_array($post_type, ['post', 'course'], true)
                 && $key === self::taxonomy_for_post_type($post_type)
                 && in_array('is-style-a2e-category-tabs', $classes, true);
+            $buttons = in_array('is-style-a2e-filter-buttons', $classes, true);
             $terms = get_terms([
                 'taxonomy' => $key,
                 'hide_empty' => $category_tabs,
-                'orderby' => in_array('is-style-a2e-filter-buttons', $classes, true) ? 'term_id' : 'name',
+                'orderby' => $buttons || $category_tabs ? 'term_id' : 'name',
                 'order' => 'ASC',
             ]);
+            if (is_array($terms) && ($category_tabs || $buttons)) {
+                // Taxonomy Terms Order replaces orderby. Resolve ties consistently
+                // on fresh loads, cached results and interactive filter changes.
+                usort($terms, static fn ($a, $b): int =>
+                    (int) ($a->term_order ?? 0) <=> (int) ($b->term_order ?? 0)
+                    ?: $a->term_id <=> $b->term_id
+                );
+            }
             foreach (is_array($terms) ? $terms : [] as $term) {
                 $options[$term->slug] = [
                     'label' => $term->name,
