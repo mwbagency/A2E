@@ -1,7 +1,8 @@
 .one-202x-pattern-show018_numbered-cards {
     --card-gutter: var(--a2e-section-inset);
 
-    padding-block: 4.5rem 3.5rem;
+    /* The scroll track supplies the gutter, including on Groups with a background. */
+    padding: 4.5rem 0 3.5rem;
 
     & .a2e-numbered-cards__track {
         display: grid;
@@ -215,8 +216,17 @@
 
     @media (width <= 37.5rem) {
         & .a2e-numbered-cards__track {
-            grid-auto-columns: min(20.625rem, 85%);
-            gap: 1.5rem;
+            grid-auto-columns: min(20.625rem, 92%);
+            gap: var(--wp--preset--spacing--sm);
+        }
+
+        & .a2e-numbered-card.a2e-numbered-card--reveal {
+            padding: var(--wp--preset--spacing--sm);
+            gap: var(--wp--preset--spacing--sm);
+
+            & .a2e-numbered-card__image {
+                min-block-size: 12rem;
+            }
         }
     }
 }

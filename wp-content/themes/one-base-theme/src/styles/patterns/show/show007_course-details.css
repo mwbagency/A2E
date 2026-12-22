@@ -32,6 +32,10 @@
 
     & > .wp-block-details {
         border-radius: 0;
+
+        & > .wp-block-list {
+            padding-inline-start: var(--wp--preset--spacing--md);
+        }
     }
 
     & > :is(.one-202x-course-details__heading, .a2e-course-profile__description, .wp-block-details) + .wp-block-details {
@@ -51,7 +55,9 @@
 
 /* The course editor uses native Columns for the information and enquiry panels. */
 .wp-block-columns.a2e-course-profile {
-    inline-size: calc(100% - 2 * var(--a2e-section-inset));
+    /* The post-content block already has root padding. Measure from the same
+       container as the full-width sections so the two gutters don't add up. */
+    inline-size: min(100%, 100cqi - 2 * var(--a2e-section-inset));
     margin-block: 0;
     overflow-wrap: anywhere;
     color: var(--wp--preset--color--contrast);
@@ -61,14 +67,31 @@
     }
 
     & .a2e-course-profile__description {
+        margin-block: 0;
         padding: var(--wp--preset--spacing--md) var(--wp--preset--spacing--sm);
         border: 1px solid currentColor;
         border-block-start: 0;
+
+        & a:not(.a2e-button) {
+            color: inherit;
+            text-underline-offset: 0.15em;
+        }
     }
 
     & .a2e-course-profile__photos img {
         inline-size: 100%;
         block-size: auto;
+    }
+
+    & .a2e-course-profile__statistics {
+        & > h2 {
+            line-height: 1.125;
+            letter-spacing: 0.25px;
+        }
+
+        & > .is-layout-grid {
+            margin-block-start: var(--wp--preset--spacing--md);
+        }
     }
 
     & .a2e-course-profile__fact {
@@ -98,6 +121,7 @@
     }
 
     & .a2e-course-profile__enquiry {
+        border-style: solid;
         border-radius: 2px;
 
         & .a2e-course-profile__price {
@@ -119,9 +143,28 @@
         }
 
         & .a2e-course-profile__note {
-            line-height: 1.25;
+            margin-block-start: var(--wp--preset--spacing--md);
+            /* Saved notes carry Gutenberg's important small font-size utility. */
+            font-size: 0.75rem !important;
+            line-height: 1.333333;
             letter-spacing: 0;
             text-align: center;
         }
+    }
+
+    @media (--tablet-down) {
+        flex-direction: column;
+    }
+}
+
+.a2e-course-sections .one-202x-pattern-show012_faqs-actions .one-faqs-faqs__item {
+    border-radius: 0;
+
+    &[open] > summary {
+        padding-block-start: var(--wp--preset--spacing--md);
+    }
+
+    & > .one-faqs-faqs__answer {
+        padding-block-end: var(--wp--preset--spacing--md);
     }
 }

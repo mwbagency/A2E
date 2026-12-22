@@ -26,6 +26,10 @@
         margin-block-start: 3.125rem;
     }
 
+    & .one-202x-content-card--team-member {
+        border-radius: 0;
+    }
+
     @media (--tablet-down) {
         & .a2e-training-team__intro {
             grid-template-columns: repeat(2, minmax(0, 1fr));

@@ -68,6 +68,7 @@
 
     & .a2e-course-hero__fact {
         min-inline-size: 0;
+        max-inline-size: 100%;
 
         &:first-child {
             min-inline-size: 11.6875rem;
@@ -100,6 +101,7 @@
 
     @media (--mobile) {
         padding-block: 3rem;
+        padding-inline: var(--a2e-section-inset);
 
         & .a2e-course-hero__fact:first-child {
             min-inline-size: 0;
@@ -131,7 +133,11 @@
 
     & a {
         flex: none;
+        /* Reserve the pill space before selection to keep every anchor in place. */
+        margin-inline: -0.75rem;
+        padding-inline: 0.75rem;
         padding-block: calc(0.75rem + var(--wp--custom--button--label-offset)) calc(0.75rem - var(--wp--custom--button--label-offset));
+        border-radius: var(--wp--custom--radius--control);
         color: inherit;
         font-size: var(--wp--preset--font-size--body);
         line-height: 1.4;
@@ -139,9 +145,15 @@
         text-decoration: none;
         white-space: nowrap;
 
-        &:hover {
-            text-decoration: underline;
-            text-underline-offset: 0.2em;
+        &:first-child {
+            margin-inline: 0;
+            padding-inline: 1.5rem;
+        }
+
+        &:hover,
+        &:focus-visible {
+            background: rgb(17 17 17 / 32%);
+            color: var(--wp--preset--color--base);
         }
 
         &:focus-visible {
@@ -151,9 +163,7 @@
 
     & a[aria-current="location"],
     &:not(:has([aria-current])) a:first-child {
-        padding-inline: 1.5rem;
-        border-radius: var(--wp--custom--radius--control);
         background: var(--wp--preset--color--base);
-        color: var(--wp--preset--color--contrast);
+        color: #0b272e;
     }
 }

@@ -337,7 +337,7 @@
                 "card": "none"
             },
             "button": {
-                "labelOffset": "0.125rem",
+                "labelOffset": "0rem",
                 "hoverOpacity": "0.75",
                 "disabledOpacity": "0.2"
             }

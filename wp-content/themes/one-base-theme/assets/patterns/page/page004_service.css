@@ -90,9 +90,27 @@
         }
 
         & .wp-block-details {
+            min-inline-size: 0;
             border-radius: 0;
             margin-block-start: 1rem;
             color: var(--wp--preset--color--contrast);
+
+            & > .wp-block-heading {
+                font-size: var(--wp--preset--font-size--h-5);
+                line-height: 1.25;
+            }
+
+            & > .wp-block-list {
+                padding-inline-start: var(--wp--preset--spacing--md);
+            }
+        }
+
+        /* Allow an expanded step to use the content width on tablets. */
+        @media (width <= 64rem) {
+            & > .wp-block-columns {
+                flex-direction: column;
+                gap: var(--wp--preset--spacing--lg);
+            }
         }
 
         &.has-contrast-background-color .wp-block-column > :is(p, ol) a:not(.a2e-button) {
